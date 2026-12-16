@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | WFH-PRO-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -48,4 +48,4 @@ Mark Blocked with cause, impact, evidence, options, owner, and decision required
 Assess changes for requirement, architecture, cost, schedule, security, data, test, and dependency impact. Obtain required approval before implementing material scope changes. Close only after acceptance evidence, required approvals, traceability, documentation, and follow-up ownership are recorded.
 
 ## 13. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
