@@ -3,88 +3,49 @@
 | Field | Value |
 |---|---|
 | Document ID | WFH-PRO-001 |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft – Under Review and Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
 ## 1. Purpose
-Define the standard workflow for assigning, executing, reviewing, and handing off engineering tasks across OpenCode and specialized agents.
+Define task states, entry/exit criteria, handoffs, and evidence requirements for work coordinated by OpenCode.
 
-## 2. Task Lifecycle
-A task follows these states:
-1. Proposed
-2. Ready
-3. Assigned
-4. In Progress
-5. Blocked (when applicable)
-6. Implemented
-7. In QA
-8. In Review
-9. Accepted or Rejected
-10. Integrated
-11. Closed
+## 2. Task States
+Use these states: Proposed, Ready, Assigned, In Progress, Blocked, Implemented, In QA, QA Complete, In Review, Review Complete, Awaiting Approval, Authorized for Integration, Integrated, Awaiting Release Approval, Released, and Closed. Rejected and Cancelled are terminal outcomes with a recorded reason.
 
-A task must not skip required approval or verification gates. State changes must reflect evidence, not optimism.
+A state is a report of verified condition, not a forecast. Only OpenCode may maintain workflow status, and it must do so from recorded evidence. Reserved approvals remain with the Founder.
 
-## 3. Task Definition
-Every task should include:
-- Unique task ID and concise title.
-- Objective and business context.
-- Scope and explicit exclusions.
-- Linked requirement and architecture references.
-- Assigned agent and permission boundary.
-- Inputs, dependencies, and constraints.
-- Expected deliverables.
-- Acceptance criteria and verification method.
-- Required approvals and risk classification.
+## 3. Required Task Record
+Every task must identify task ID, objective/business context, source requirements and versions, scope and exclusions, owner, assigned agent, dependencies, allowed resources and environments, permission ceiling, expected outputs, acceptance criteria, verification method, risk classification, required approvals, and current status.
 
 ## 4. Definition of Ready
-A task is Ready when its objective, scope, owner, inputs, acceptance criteria, and permission boundary are clear enough to begin safely. Material ambiguities and blocking dependencies must be resolved or explicitly accepted by the Founder.
+A task is Ready only when objective, scope, owner, inputs, acceptance criteria, dependencies, and permission boundary are sufficiently clear. Material ambiguity must be resolved or explicitly recorded with an authorized decision to proceed under uncertainty.
 
-## 5. Definition of Done
-A task is Done only when:
-- Acceptance criteria are met with evidence.
-- Relevant tests have been executed and results recorded.
-- Review findings are resolved or explicitly accepted by an authorized person.
-- Documentation and traceability are updated.
-- No unauthorized scope or permission expansion occurred.
-- Required approvals are recorded.
+## 5. Definition of Implemented
+Implementation is complete when the Developer reports the change, affected files, requirement links, commands actually run, test results, migrations/configuration impact, known limitations, and evidence. Implemented does not mean tested, reviewed, integrated, or released.
 
-## 6. Standard Handoffs
-### Requirements Analyst to Solution Architect
-Provide approved or clearly provisional requirements, priorities, constraints, assumptions, acceptance criteria, and unresolved questions.
+## 6. QA and Review Gates
+QA Complete requires a recorded test report with build/commit, environment, tests executed and not executed, outcomes, defects, coverage gaps, and residual risks. Review Complete requires an independent review outcome and disposition of blocking findings. A QA recommendation or reviewer outcome is not merge authorization.
 
-### Solution Architect to Developer
-Provide architecture context, relevant ADRs, component boundaries, interface contracts, data considerations, security requirements, and implementation constraints.
+## 7. Approval and Integration
+After QA and review, mark Awaiting Approval where Founder approval is required. Only after the required approval is recorded may OpenCode mark Authorized for Integration and perform or coordinate the specifically authorized integration. Protected-branch merge must follow PERM-POL-001. Verify the resulting commit and integrated tests before marking Integrated.
 
-### Developer to QA Engineer
-Provide change summary, requirement links, affected components, test instructions, known limitations, migrations, and build/test evidence.
+## 8. Release Gate
+Awaiting Release Approval requires release scope, version, commit, QA report, review disposition, defect/risk status, security checks, release notes, deployment plan, monitoring, backup/recovery, rollback or forward-fix plan, and operational owner. Production release occurs only after explicit Founder approval. Record approver, approval reference, deployment actor, environment, time, outcome, and release identifier.
 
-### QA Engineer to Reviewer and Founder
-Provide test coverage, execution results, defect status, residual risks, and release recommendation.
+## 9. Handoff Contract
+Each handoff includes task ID, sender/receiver, objective, source versions, scope, constraints, permission boundary, deliverables, acceptance criteria, evidence, status, blockers, and next decision. The receiver acknowledges missing or inconsistent inputs before proceeding.
 
-### Local Code Reviewer to OpenCode Manager
-Provide read-only findings with evidence, severity, impact, and recommended remediation. The reviewer does not modify the code.
+## 10. Parallel Work
+Define file/component ownership, interface contracts, dependencies, integration owner, and conflict strategy before parallel execution. Avoid concurrent edits to the same resource without an explicit coordination plan.
 
-## 7. Parallel Work
-Parallel tasks require clear file and component ownership, interface agreements, dependency ordering, and integration responsibility. Avoid concurrent edits to the same files unless a coordination plan exists. OpenCode must reconcile conflicts and preserve traceability.
+## 11. Blockers and Escalation
+Mark Blocked with cause, impact, evidence, options, owner, and decision required. Immediately escalate security concerns, suspected secret exposure, data loss, production impact, permission mismatch, conflicting authority, or an action requiring Founder approval.
 
-## 8. Blockers and Escalation
-Mark a task Blocked when progress depends on missing decisions, access, inputs, external systems, or unresolved defects. Report the blocker, impact, options, owner, and decision needed. Escalate security, data-loss, production, and permission concerns immediately.
+## 12. Change Control and Closure
+Assess changes for requirement, architecture, cost, schedule, security, data, test, and dependency impact. Obtain required approval before implementing material scope changes. Close only after acceptance evidence, required approvals, traceability, documentation, and follow-up ownership are recorded.
 
-## 9. Status Reporting
-Reports must distinguish:
-- Completed work, supported by evidence.
-- Work in progress.
-- Tests actually executed and their results.
-- Work not performed.
-- Assumptions and unresolved questions.
-- Risks and required decisions.
-
-## 10. Change Control
-A scope change requires impact analysis covering requirements, architecture, cost, schedule, security, tests, and dependencies. Material changes require Founder approval before implementation.
-
-## 11. Approval
+## 13. Approval
 **Status: Draft – Under Review and Approval.**
