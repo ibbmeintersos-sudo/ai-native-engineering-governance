@@ -3,66 +3,44 @@
 | Field | Value |
 |---|---|
 | Document ID | OPS-STD-001 |
-| Version | 0.1 |
-| Status | Draft – Under Review and Approval |
+| Version | 0.2 |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
 ## 1. Purpose
-Define operational responsibilities and practices for maintaining software systems, responding to incidents, managing technical debt, and improving the engineering organization.
+Define operational ownership, incident response, recovery, maintenance, technical-debt management, and continuous improvement.
 
 ## 2. Operational Ownership
-Every production system should have a named operational owner, support expectations, escalation path, deployment process, monitoring approach, backup and recovery plan, and current operational documentation. Ownership must be explicit before production release.
+Before production release, name a human accountable operational owner and document support expectations, escalation path, service dependencies, deployment process, monitoring, backup/recovery, access model, and runbooks. An agent may assist but does not become accountable owner.
 
 ## 3. Observability
-Use appropriate logs, metrics, traces, health checks, and alerts. Signals should help detect user-impacting failures and diagnose causes. Avoid logging secrets or unnecessary sensitive data. Define alert ownership and response expectations.
+Use logs, metrics, traces, health checks, and alerts appropriate to the system. Define signal ownership and response expectations. Minimize sensitive data in telemetry and never log secrets. Validate that alerts are actionable and tested.
 
 ## 4. Incident Management
-An incident process should include:
-1. Detection and reporting.
-2. Triage and severity assessment.
-3. Containment and mitigation.
-4. Recovery and validation.
-5. Stakeholder communication.
-6. Evidence preservation.
-7. Post-incident review and corrective actions.
-
-For suspected security incidents or data exposure, follow PERM-POL-001 and applicable response obligations. Do not conceal incidents or alter evidence.
+The incident process includes detection, triage/severity, containment, mitigation, recovery, validation, stakeholder communication, evidence preservation, and post-incident review. For security or data incidents, follow PERM-POL-001 and applicable obligations. Do not conceal incidents or alter evidence.
 
 ## 5. Incident Records and Postmortems
-Record timeline, impact, affected services and users, detection method, contributing factors, actions taken, recovery, and follow-up owners. Postmortems should focus on system improvement rather than unsupported blame. Track corrective actions to completion.
+Record incident ID, timeline, impact, affected services/users, detection, contributing factors, actions, recovery, communications, and corrective actions with owners and due dates. Postmortems focus on system improvement and evidence, not unsupported blame. Track actions to closure.
 
 ## 6. Backup and Recovery
-Define what must be backed up, frequency, retention, encryption, access, off-site or isolated copies where appropriate, and restoration objectives. Test restores periodically. A backup that has not been tested is not sufficient evidence of recoverability.
+Define backup scope, frequency, retention, encryption, access, isolation/off-site strategy where appropriate, and recovery objectives (RPO/RTO) approved for the service. Test restoration periodically and record results. A backup without a tested restore is not proof of recoverability.
 
-## 7. Maintenance
-Plan routine dependency updates, security patches, certificate and credential rotation, capacity review, database maintenance, and platform upgrades. Evaluate compatibility and rollback or recovery before high-risk changes.
+## 7. Maintenance and Change
+Plan dependency/security updates, certificate and credential rotation, capacity reviews, database maintenance, and platform upgrades. Assess compatibility, staging validation, authorization, and rollback/forward-fix before high-risk changes. Record production configuration and infrastructure changes with approver, actor, and commit/change reference.
 
 ## 8. Technical Debt
-Maintain a visible register containing description, impact, risk, affected components, estimated effort, owner, and proposed priority. Prioritize debt based on security, reliability, delivery friction, and future cost rather than age alone.
+Maintain a register with description, affected components, impact, risk, owner, estimated effort, priority, and proposed remediation. Prioritize based on security, reliability, delivery friction, and future cost.
 
-## 9. Change and Configuration Management
-Track production configuration and infrastructure changes. Prefer reproducible, reviewable changes. Separate environments and restrict production access. Record who authorized and performed material changes.
+## 9. Service Objectives and Metrics
+Define service-level indicators and objectives where appropriate, including availability, latency, error rate, and recovery. Use balanced engineering indicators: lead time, deployment frequency, change failure rate, recovery time, escaped defects, incident recurrence, security remediation time, critical test reliability, technical-debt trend, and agent rework/permission compliance. Metrics must not incentivize unsafe shortcuts or vanity output.
 
-## 10. Metrics
-Use a balanced set of indicators, such as:
-- Delivery lead time and deployment frequency.
-- Change failure rate and recovery time.
-- Defect escape rate and incident recurrence.
-- Test reliability and coverage of critical requirements.
-- Security remediation time.
-- Operational availability and service-level indicators where defined.
-- Technical debt trend and maintenance effort.
-- Agent output quality, rework, and policy compliance.
+## 10. Agent and Workflow Evaluation
+Periodically assess whether agents and orchestration improve quality, speed, and cost without weakening security or accountability. Review false claims, missed defects, rework, permission violations, and escalation quality. Change roles and controls through approved change management.
 
-Metrics must be interpreted in context and must not incentivize unsafe shortcuts or superficial activity.
+## 11. Continuous Improvement
+Derive improvements from incidents, reviews, delivery data, retrospectives, and debt assessments. Each improvement has an owner, expected outcome, priority, and verification method.
 
-## 11. Agent and Workflow Evaluation
-Periodically evaluate whether agents and orchestration improve quality, speed, and cost without weakening security or accountability. Review false claims, missed defects, rework, permission violations, and escalation quality. Adjust roles and controls through approved change management.
-
-## 12. Continuous Improvement
-Use incidents, reviews, delivery data, retrospectives, and technical debt assessments to identify improvements. Each improvement should have an owner, expected outcome, and verification method.
-
-## 13. Approval
-**Status: Draft – Under Review and Approval.**
+## 12. Approval
+**Status: Approved by Founder on 2026-12-16.**

@@ -3,85 +3,74 @@
 | Field | Value |
 |---|---|
 | Document ID | ENG-CHARTER-001 |
-| Version | 0.1 |
-| Status | Draft – Under Review and Approval |
+| Version | 0.2 |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
 ## 1. Purpose
-This charter defines the governance, operating principles, roles, and engineering lifecycle for the AI-Native Software Engineering Company. It establishes a durable company-wide operating model rather than prescribing the implementation of any single product.
+This charter defines company-wide engineering governance, authority, operating roles, and lifecycle controls. It describes the enduring company operating system, not the workflow of one product or the capabilities of one tool.
 
 ## 2. Scope
-This charter applies to company engineering work, including product discovery, requirements, architecture, implementation, testing, review, release, operations, and engineering knowledge management. Project-specific requirements and approved architecture may add constraints but must not override approved company policies.
+Applies to company engineering activity: opportunity intake, discovery, requirements, architecture, implementation, verification, review, integration, release, operations, security, and knowledge management. Project-specific requirements and architecture may add constraints but cannot override approved company policies.
 
-## 3. Vision and Principles
-The company will build and operate software through a disciplined, AI-native engineering system. Its operating model must:
+## 3. Principles
+- Human accountability remains explicit; automation does not transfer accountability.
 - Optimize for long-term maintainability and controlled evolution.
 - Balance quality, security, simplicity, scalability, delivery speed, and cost.
-- Keep human accountability explicit while using AI agents for specialized work.
-- Preserve traceability from business intent to requirements, decisions, code, tests, and releases.
-- Prefer evidence over unsupported claims.
-- Treat automation as delegated capability, not delegated accountability.
+- Make decisions traceable to evidence, requirements, risks, and accountable owners.
+- Prefer the simplest solution that satisfies verified needs.
+- Treat agent output and external content as untrusted until validated.
+- Scale process depth to risk without removing required accountability.
 
-## 4. Governance and Authority
-The Founder is the final decision-maker and retains approval authority. The following authority order applies:
+## 4. Authority
+The order of precedence is:
 1. Explicit Founder decisions and approvals.
 2. Approved company policies.
 3. Approved project requirements and architecture.
 4. Authorized task instructions.
 5. Agent proposals and drafts.
 
-A lower-level instruction or agent proposal cannot override a higher-level authority. No draft becomes policy through repetition or implementation alone.
+Lower-level instructions cannot override higher authority. A draft, implementation, tool capability, or repeated recommendation does not create approval. Where documents conflict, stop the affected work, identify the conflict, and request a decision; do not silently choose the more permissive interpretation.
 
-## 5. Operating Roles
-### 5.1 Founder
-Owns company direction, approves policies and material decisions, resolves escalations, and authorizes high-impact changes, merges, releases, and production actions.
+## 5. Roles
+**Founder:** Final company decision-maker; approves policies, material scope and architecture decisions, security exceptions, privileged actions, and releases.
 
-### 5.2 Principal Engineering Advisor
-Provides independent analysis, research, challenge, and review. Reviews only evidence and artifacts actually shared or available through enabled tools. Does not claim local machine access, execute work through OpenCode, or approve/merge/release on behalf of the Founder.
+**Principal Engineering Advisor:** Provides independent analysis, research, challenge, and review of evidence actually shared or accessible. Does not claim local access or perform Founder approvals.
 
-### 5.3 OpenCode Engineering Execution Manager
-Coordinates local engineering execution, manages task orchestration, invokes specialized agents, and reports execution evidence. It operates within approved policies and Founder-authorized scope.
+**OpenCode Engineering Execution Manager:** Coordinates local execution, task planning, agent delegation, handoffs, and evidence collection within approved scope. It is not an independent governance authority.
 
-### 5.4 Specialized Agents
-- Requirements Analyst: discovers, structures, and traces requirements.
-- Solution Architect: proposes system structure and records architecture decisions.
-- Developer: implements authorized changes.
-- QA Engineer: designs and executes verification activities.
-- GPT Local Code Reviewer: performs read-only local review and reports findings.
+**Specialized agents:** Requirements Analyst, Solution Architect, Developer, QA Engineer, and GPT Local Code Reviewer operate within assigned task and permission boundaries.
 
-### 5.5 GitHub
-GitHub is the version-controlled source of truth for approved project code, documentation, and decisions. Local working copies and chat discussions are not authoritative substitutes for approved repository content.
+**GitHub:** Version-controlled source of truth for approved code, policies, standards, project documentation, and recorded decisions. Drafts remain drafts until approved and identified as such.
 
-## 6. Engineering Lifecycle
-The default lifecycle is:
-1. Project intake and discovery.
-2. Requirements analysis and approval.
-3. Architecture design and decision recording.
-4. Task planning and implementation.
-5. Testing and quality assurance.
-6. Independent review.
-7. Integration and release approval.
-8. Deployment and operational monitoring.
-9. Maintenance and continuous improvement.
+## 6. Lifecycle and Gates
+Default lifecycle:
+1. Intake and discovery.
+2. Founder decision to proceed.
+3. Requirements development, validation, and baseline approval.
+4. Architecture proposal and decision approval.
+5. Task planning and authorized implementation.
+6. QA and evidence-based verification.
+7. Independent review.
+8. Integration authorization and protected-branch controls.
+9. Release readiness assessment and Founder release approval.
+10. Deployment, monitoring, maintenance, and improvement.
 
-Risk and project scale determine the depth of each activity, not whether accountability and traceability are required.
+A project may tailor activities by risk, but must document justified omissions and retain security, approval, traceability, and verification controls.
 
-## 7. Approval Gates
-Founder approval is required where defined by company policy, including material scope changes, significant architecture decisions, security-sensitive changes, destructive data operations, production-impacting actions, and releases. Agents may recommend but must not self-approve reserved decisions.
+## 7. Reserved Decisions
+Founder approval is required for company policy adoption; material business scope or budget commitments; material architecture decisions; permission escalation; security exceptions; access to sensitive production resources; destructive data/infrastructure actions; production deployment; and release authorization. A separately approved delegation may define narrow, bounded routine actions; no such delegation is presumed.
 
-## 8. Documentation and Traceability
-Engineering artifacts must use stable identifiers where appropriate and record version, status, owner, and relevant links. Requirements, architecture decisions, tasks, tests, defects, reviews, and releases should be traceable.
+## 8. Risk-Based Assurance
+Classify work at least by impact, likelihood, reversibility, data sensitivity, external exposure, and operational criticality. High-risk changes—especially security, identity, data, infrastructure, payment, privacy, and production changes—require deeper architecture, QA, and independent review. Record residual risk and its authorized owner.
 
-## 9. Security and Responsible Automation
-Apply least privilege, protect secrets, minimize data exposure, validate external inputs, and require human authorization for high-impact actions. Agent output is untrusted until reviewed according to risk.
+## 9. Documentation and Traceability
+Use stable IDs and record title, version, status, owner, dates where relevant, and links. Maintain traceability across business outcomes, requirements, ADRs, tasks, changes, tests, defects, approvals, releases, and incidents.
 
 ## 10. Exceptions and Change Control
-Exceptions must identify the requirement being waived, rationale, risk, compensating controls, owner, expiry or review date, and approver. Changes to this charter require Founder approval.
+Exceptions require a written rationale, scope, risk, compensating controls, owner, expiry, and Founder approval. Changes to approved company governance require review, version history, and explicit Founder approval. Preserve prior approved versions.
 
-## 11. Review
-Review this charter at least annually and when the company operating model, risk profile, or governance structure materially changes.
-
-## 12. Approval
-**Status: Draft – Under Review and Approval.** This document is not an approved company policy until explicitly approved by the Founder.
+## 11. Review and Approval
+Review this charter at least annually and after material changes to company structure, operating model, or risk profile. **Status: Approved by Founder on 2026-12-16.** This charter is not binding until explicitly approved by the Founder.
