@@ -1,9 +1,9 @@
 # AI-Native Engineering Company — Governance Documentation
 
-**Package status:** Founder-approved governance baseline (Version 0.2) with proposed documentation corrections  
-**Proposed package revision:** Version 0.3  
-**Approved policy baseline:** Version 0.2  
-**Approval date:** 2026-12-16  
+**Package status:** Founder-approved governance baseline  
+**Governance package revision:** Version 0.3  
+**Approved document versions:** Engineering Operating Charter Version 0.3; eleven other governance documents Version 0.2  
+**Version 0.3 approval date:** 2026-12-17  
 **Authoritative source:** `main` branch  
 **Owner:** Founder  
 **Language:** English
@@ -14,7 +14,7 @@ Version 0.2 is a structured revision of the Version 0.1 working drafts in this r
 
 The Founder approved all twelve governance documents at Version 0.2 on 2026-12-16. The approval evidence is available in Pull Request #1 and its associated commit history. Pull Request #1 was merged into `main`; therefore, `main` contains the current approved Version 0.2 governance baseline.
 
-The proposed Version 0.3 revision is limited to correcting repository status, provenance, approval-path information, and the identified approval-text contradiction. It does not intentionally change the substantive policies approved in Version 0.2. Only documents explicitly revised and approved through the governance change-control process may advance to Version 0.3. All other documents remain at Version 0.2.
+Version 0.3 contains approved documentation corrections limited to repository status, provenance, approval-path information, and the identified approval-text contradiction. It does not change the substantive policies approved in Version 0.2. The Engineering Operating Charter is Version 0.3; the other eleven documents remain at Version 0.2.
 
 ## Document Index
 
@@ -44,11 +44,10 @@ The approved Version 0.2 governance baseline establishes:
 
 ## Approval Evidence
 
-- **Founder approval:** 2026-12-16.
-- **Approved scope:** All twelve governance documents at Version 0.2.
-- **Approval evidence:** Pull Request #1 and its associated commit history.
-- **Integration:** Pull Request #1 was merged into `main`.
-- **Merge commit:** `8f8f2e4ba42f74e89f0b0df4837609729f9d3e1f`.
+- **Version 0.2 approval:** Founder approval on 2026-12-16 for all twelve governance documents; recorded in Pull Request #1 and its associated commit history.
+- **Version 0.2 integration:** Pull Request #1 was merged into `main` with merge commit `8f8f2e4ba42f74e89f0b0df4837609729f9d3e1f`.
+- **Version 0.3 approval:** Founder approval on 2026-12-17 for the documentation corrections in the Engineering Operating Charter and this README; recorded through Pull Request #2 and its associated merge commit.
+- **Version 0.3 merge commit:** `e630c425ef61c39d9847d81581567e4861391707`.
 
 The merge records repository integration; it is not, by itself, a substitute for the explicit Founder approval required for governance changes.
 
@@ -66,6 +65,6 @@ A commit, pull request, review, or merge does not independently grant policy app
 
 - `main`: authoritative branch containing the approved Version 0.2 baseline.
 - `governance-review-v0.2`: historical review branch associated with the Version 0.2 approval and integration.
-- `governance-corrections-v0.3`: proposed documentation corrections under review; not an approved baseline.
+- `governance-corrections-v0.3`: historical branch containing the approved Version 0.3 documentation corrections.
 
 The Founder may explicitly designate a different authoritative branch or repository. Until then, `main` remains authoritative.
