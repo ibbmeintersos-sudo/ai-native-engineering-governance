@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | ENG-CHARTER-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -73,4 +73,4 @@ Use stable IDs and record title, version, status, owner, dates where relevant, a
 Exceptions require a written rationale, scope, risk, compensating controls, owner, expiry, and Founder approval. Changes to approved company governance require review, version history, and explicit Founder approval. Preserve prior approved versions.
 
 ## 11. Review and Approval
-Review this charter at least annually and after material changes to company structure, operating model, or risk profile. **Status: Draft – Under Review and Approval.** This charter is not binding until explicitly approved by the Founder.
+Review this charter at least annually and after material changes to company structure, operating model, or risk profile. **Status: Approved by Founder on 2026-12-16.** This charter is not binding until explicitly approved by the Founder.
