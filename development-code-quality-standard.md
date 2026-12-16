@@ -13,7 +13,7 @@
 Define implementation practices that produce secure, maintainable, testable, and reviewable software.
 
 ## 2. Implementation Authorization
-Implement only tasks that meet WFH-STD-001 readiness requirements and reference an approved requirement/architecture baseline, or carry explicit Founder authorization for provisional work. Respect task scope, exclusions, permission ceiling, and environment. Stop and escalate when the design or scope materially changes.
+Implement only tasks that meet WFH-PRO-001 readiness requirements and reference an approved requirement/architecture baseline, or carry explicit Founder authorization for provisional work. Respect task scope, exclusions, permission ceiling, and environment. Stop and escalate when the design or scope materially changes.
 
 ## 3. Code Quality
 Follow repository conventions and supported language/framework guidance. Prefer readable, cohesive modules, explicit behavior, clear names, and simple abstractions. Control complexity, coupling, global state, hidden side effects, and duplicated logic. Apply formatters, linters, static analysis, and type checks where appropriate; record tool versions and relevant failures.
