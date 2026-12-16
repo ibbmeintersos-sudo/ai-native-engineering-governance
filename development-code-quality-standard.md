@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DEV-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -43,4 +43,4 @@ Do not commit secrets, conceal failures, disable controls to obtain green checks
 Inspect the complete diff, remove temporary artifacts, run relevant checks, verify acceptance criteria, check dependency and secret changes, and ensure traceability and documentation are complete.
 
 ## 12. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
