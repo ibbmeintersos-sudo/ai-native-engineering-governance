@@ -1,15 +1,15 @@
 # AI-Native Engineering Company — Governance Documentation
 
-**Package status:** Revised working drafts  
+**Package status:** Founder-approved governance baseline  
 **Document baseline:** Version 0.2  
-**Approval status:** Draft – Under Review and Approval  
+**Approval status:** Approved by Founder on 2026-12-16  
 **Owner:** Founder  
 **Language:** English
 
 ## Provenance and Change Notice
 Version 0.2 is a structured revision of the Version 0.1 working drafts in this repository. The initial package was reconstructed from project context and summaries, not recovered verbatim from the original twelve Writing Blocks. These revisions therefore remain working drafts and must be compared with any original source artifacts that may later become available.
 
-No document in this package is approved company policy. Do not treat any draft as binding until the Founder has explicitly reviewed and approved it.
+The Founder approved all twelve Version 0.2 documents on 2026-12-16. This approval is recorded in the governance approval record.
 
 ## Document Index
 
@@ -35,12 +35,15 @@ No document in this package is approved company policy. Do not treat any draft a
 - Traceable Founder decisions, exceptions, and approvals.
 - Consistent document status and change-control rules.
 
+## Approval Record
+Founder approval: 2026-12-16. Scope: all twelve governance documents at Version 0.2 on this branch. Approval does not by itself merge the pull request into main.
+
 ## Approval Path
 1. Review all drafts for accuracy and company-specific fit.
 2. Resolve open decisions and validate cross-document consistency.
 3. Record Founder approval for each controlled document or approved package.
 4. Publish approved versions and update status/effective dates.
-5. Keep this draft branch unmerged until the Founder decides otherwise.
+5. The approved baseline remains on this branch until the Founder separately authorizes merge into main.
 
 ## Repository Branches
 - `main`: current baseline and previously uploaded Version 0.1 drafts.
