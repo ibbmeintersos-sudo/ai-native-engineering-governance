@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | ARC-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -39,4 +39,4 @@ Assess impact on requirements, interfaces, data, security, operations, cost, mig
 Record material debt with rationale, affected components, impact, risk, owner, estimated effort, and remediation trigger/priority. Distinguish deliberate trade-offs from accidental degradation.
 
 ## 10. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
