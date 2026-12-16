@@ -3,74 +3,44 @@
 | Field | Value |
 |---|---|
 | Document ID | TST-STD-001 |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft – Under Review and Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
 ## 1. Purpose
-Define a risk-based testing and quality assurance process that provides credible evidence of requirement conformance and release readiness.
+Define risk-based verification that provides credible evidence of requirement conformance and residual release risk.
 
-## 2. Testing Principles
-- Test against approved requirements and acceptance criteria.
-- Prioritize testing by likelihood and impact of failure.
-- Automate repeatable checks where practical.
-- Keep tests deterministic, maintainable, and isolated.
-- Report actual execution evidence and limitations.
-- Treat untested behavior as unknown, not passed.
+## 2. Principles
+Test approved requirements and acceptance criteria; prioritize by likelihood and impact; automate repeatable checks where practical; keep tests deterministic and reviewable; report actual evidence; and treat untested behavior as unknown, not passed.
 
 ## 3. Test Levels
-- Unit testing: verifies isolated functions or components.
-- Integration testing: verifies interactions between components and services.
-- Contract testing: verifies agreed interface behavior.
-- System testing: verifies end-to-end system behavior.
-- Acceptance testing: verifies stakeholder acceptance criteria.
-- Non-functional testing: evaluates performance, security, reliability, usability, accessibility, and resilience as relevant.
-- Regression testing: checks that existing behavior remains correct.
+Select unit, integration, contract, system/end-to-end, acceptance, regression, and non-functional testing according to architecture and risk. Non-functional tests may include security, performance, reliability, resilience, accessibility, and usability.
 
 ## 4. Test Planning
-The QA Engineer should define scope, risks, test levels, environments, data needs, entry and exit criteria, responsibilities, tooling, and reporting. Link test cases to requirement IDs.
+The QA Engineer records scope, risks, requirement coverage, test levels, approach, environment, data, tooling, entry/exit criteria, responsibilities, and limitations. Link test cases to requirement IDs and identify coverage gaps.
 
-## 5. Test Data and Environments
-Use controlled, synthetic, or sanitized data where practical. Do not expose production data or credentials to agents without explicit authorization. Keep test, staging, and production environments separated. Record relevant environment versions and configuration.
+## 5. Environments and Data
+Use separated, controlled environments and synthetic or sanitized data where practical. Do not expose production data or credentials to agents without explicit authorization. Record build, configuration, dependency, and environment versions needed to reproduce results.
 
-## 6. Defect Management
-Each defect should include:
-- Unique defect ID and concise title.
-- Affected requirement, component, and version.
-- Severity and priority.
-- Environment and preconditions.
-- Reproduction steps.
-- Expected and actual results.
-- Evidence such as logs or screenshots, with secrets removed.
-- Workaround, if any.
-- Fix and retest status.
-
-Severity describes impact; priority describes urgency. Do not conflate them.
+## 6. Defect Records
+Each defect includes ID, title, affected requirement/component/build, severity, priority, environment, preconditions, reproduction steps, expected/actual results, sanitized evidence, workaround, fix, and retest status. Severity describes impact; priority describes urgency.
 
 ## 7. Entry Criteria
-Testing may begin when the testable change is available, relevant requirements and acceptance criteria are known, the environment is usable, and required test data is prepared. Missing prerequisites must be reported.
+Testing begins when a testable artifact is available, relevant requirements and acceptance criteria are identified, environment and data are usable, and known dependencies are ready. Missing prerequisites are recorded as blockers or limitations.
 
 ## 8. Exit Criteria
-A test activity may be considered complete when planned tests have been executed or explicitly waived, results are recorded, critical defects are resolved or formally accepted by an authorized decision-maker, and residual risks are visible. Project-specific thresholds must be defined rather than assumed.
+A test activity is complete only when planned tests are executed or explicitly waived by an authorized decision-maker, results are recorded, critical/high defects are resolved or formally accepted by the Founder, coverage gaps and residual risks are visible, and the report identifies the exact build/commit. Project-specific thresholds must be defined before testing; do not invent universal pass percentages.
 
-## 9. Test Reports
-A test report must state:
-- Build or commit identifier.
-- Environment and relevant configuration.
-- Test scope and requirement coverage.
-- Tests executed and results.
-- Tests not executed and reasons.
-- Defects by severity and status.
-- Known limitations and residual risks.
-- QA recommendation, not an unauthorized release approval.
+## 9. Test Report
+State build/commit, environment, scope, requirement coverage, tests executed and results, tests not run and reasons, defects by severity/status, limitations, residual risks, and QA recommendation. QA does not authorize integration or release.
 
-## 10. Automation and Maintenance
-Keep automated tests version-controlled and reviewable. Avoid brittle tests and hidden dependencies. Update test suites when requirements or interfaces change. Monitor flaky tests and address root causes rather than routinely ignoring failures.
+## 10. Automation and Flaky Tests
+Keep automation version-controlled. Track flaky tests, investigate root causes, and do not routinely ignore failures. Any quarantine requires owner, reason, compensating check, and expiry/review date.
 
 ## 11. Security and Performance Testing
-Select security and performance checks according to exposure, data sensitivity, architecture, and expected load. Define test conditions and thresholds. Do not conduct intrusive tests against production without explicit authorization.
+Choose checks based on exposure, data sensitivity, architecture, and expected load. Define test conditions and thresholds. Intrusive testing against production requires explicit Founder approval and a controlled plan.
 
 ## 12. Approval
 **Status: Draft – Under Review and Approval.**
