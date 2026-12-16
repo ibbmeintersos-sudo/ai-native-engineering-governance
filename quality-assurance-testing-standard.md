@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | TST-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -43,4 +43,4 @@ Keep automation version-controlled. Track flaky tests, investigate root causes, 
 Choose checks based on exposure, data sensitivity, architecture, and expected load. Define test conditions and thresholds. Intrusive testing against production requires explicit Founder approval and a controlled plan.
 
 ## 12. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
