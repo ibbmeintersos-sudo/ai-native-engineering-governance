@@ -10,7 +10,7 @@
 | Language | English |
 
 ## 1. Purpose and Applicability
-This policy defines authorization, least-privilege access, security controls, and approval boundaries for the Founder, OpenCode, specialized agents, and supporting services. It applies across local workspaces, repositories, CI/CD, test, staging, and production environments. It remains a draft and is not enforceable policy until explicitly approved by the Founder.
+This policy defines authorization, least-privilege access, security controls, and approval boundaries for the Founder, OpenCode, specialized agents, and supporting services. It applies across local workspaces, repositories, CI/CD, test, staging, and production environments.
 
 ## 2. Authority and Authorization Model
 The authority order in ENG-CHARTER-001 governs all activity. A role description, tool capability, previous approval, or agent instruction is not by itself authorization for a specific action.
@@ -99,4 +99,4 @@ On suspected unauthorized access, secret exposure, data loss, or harmful agent a
 OpenCode must enforce task-level boundaries and report violations or blocked actions. QA and independent reviewers may identify control failures but cannot authorize exceptions. Review this policy at least annually and after material security, tooling, or organizational changes.
 
 ## 12. Approval
-**Status: Approved by Founder on 2026-12-16.** The permission levels, role matrix, and approval gates become binding only after explicit Founder approval.
+**Status: Approved by Founder on 2026-12-16.** The permission levels, role matrix, and approval gates are approved and binding as of the recorded approval date.
