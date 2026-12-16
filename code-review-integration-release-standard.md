@@ -3,69 +3,47 @@
 | Field | Value |
 |---|---|
 | Document ID | REV-REL-001 |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft – Under Review and Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
 ## 1. Purpose
-Define independent review, controlled integration, release readiness, and release authorization.
+Define independent review, controlled integration, release readiness, and authorization boundaries.
 
-## 2. Review Principles
-Review depth must be proportional to risk. Reviewers should focus on correctness, security, reliability, maintainability, performance, test quality, and requirement conformance. Findings must be evidence-based and actionable.
+## 2. Review Principles and Independence
+Review depth is proportional to risk. Review correctness, security, reliability, maintainability, performance, test quality, requirement conformance, and operational impact. Authors must not self-approve changes requiring independent review. The read-only GPT Local Code Reviewer cannot modify code or Git state.
 
 ## 3. Review Inputs
-Provide the change diff, task and requirement references, architecture and ADR context, test evidence, migration details, configuration impact, and known risks.
+Provide complete diff, task/requirement IDs, approved architecture and ADRs, test evidence, migration/configuration impact, dependency changes, and known risks. Missing evidence results in Blocked, not implicit approval.
 
-## 4. Review Findings
-Classify findings consistently:
-- Critical: immediate severe security, data integrity, or system integrity risk.
-- High: major defect or vulnerability likely to cause significant impact.
-- Medium: meaningful correctness, maintainability, or reliability concern.
-- Low: limited impact issue or minor improvement.
-- Informational: observation or optional suggestion.
+## 4. Finding Severity
+- **Critical:** immediate severe risk to security, data integrity, or system integrity.
+- **High:** major vulnerability or defect with significant likely impact.
+- **Medium:** meaningful correctness, reliability, maintainability, or operational concern.
+- **Low:** limited impact issue.
+- **Informational:** observation or optional improvement.
 
-Each finding should state location, evidence, impact, and recommended action. A finding's severity should be justified.
+Each finding states location, evidence, impact, severity rationale, and recommended remediation. Do not inflate severity to express preference.
 
-## 5. Independent Review
-The GPT Local Code Reviewer is read-only and may report findings but must not modify files or Git state. Other review mechanisms may be used, but review independence and evidence must be preserved. Authors should not self-approve changes that require independent review.
+## 5. Review Outcomes
+Use: Approved (no blocking findings), Changes Requested (blocking findings remain), Approved with Accepted Risks (only when an authorized human explicitly accepts documented non-blocking risk), or Blocked (required evidence/context missing). A review outcome is a technical recommendation, not permission to merge or release.
 
-## 6. Review Outcomes
-Possible outcomes:
-- Approved: no blocking findings remain.
-- Changes Requested: blocking findings require remediation.
-- Approved with Accepted Risks: an authorized person explicitly accepts documented non-blocking residual risks.
-- Blocked: required evidence or context is missing.
-
-A reviewer recommendation is not a merge authorization.
+## 6. Finding Disposition and Conflict
+The author addresses findings or provides evidence-based responses. The reviewer verifies material fixes. If QA and review disagree, OpenCode records both positions and evidence, pauses the affected gate, and escalates to the Founder where risk or acceptance authority is reserved. No agent may silently waive another function's blocking finding.
 
 ## 7. Integration Controls
-Use version control and reviewable changes. Protect important branches. Require appropriate automated checks and review before integration. Resolve conflicts deliberately and verify the final integrated result. GitHub is the source of truth for approved repository state.
+Use reviewable commits and protected branches. Require configured automated checks and appropriate independent review before integration. Resolve conflicts deliberately and rerun relevant checks against the final integrated commit. Protected-branch merge requires explicit authorization under PERM-POL-001. Record PR, approvals, checks, merge actor, and resulting commit.
 
 ## 8. Release Readiness
-A release candidate should have:
-- Approved scope and relevant requirements.
-- Accepted architecture decisions.
-- Completed implementation and review.
-- Passing required tests or formally accepted exceptions.
-- Resolved or accepted defects.
-- Security and dependency checks appropriate to risk.
-- Release notes and version identifier.
-- Deployment, monitoring, backup, and rollback plans.
-- Operational ownership and support readiness.
+A candidate requires approved scope/requirements, accepted material ADRs, completed implementation, QA report, review disposition, resolved or explicitly accepted defects, security/dependency checks proportionate to risk, release notes/version, deployment and monitoring plan, backup/recovery and rollback/forward-fix plan, and named operational owner.
 
-## 9. Versioning and Release Notes
-Use Semantic Versioning where the product and release model support it. Document breaking changes, new capabilities, fixes, migrations, known issues, and compatibility requirements. Do not imply compatibility without evidence.
+## 9. Release Authorization
+Founder retains final release approval. QA, reviewers, and OpenCode provide evidence and recommendations only. Production deployment requires action-specific authorization and must record approver, approval reference, actor, environment, time, commit, version, outcome, and post-deployment validation.
 
-## 10. Deployment and Rollback
-Production deployment requires explicit authorization. Use a controlled deployment plan, verify health after deployment, monitor relevant signals, and define rollback or recovery criteria. Data migrations may require forward-fix strategies rather than simple rollback; assess this in advance.
+## 10. Versioning and Post-Release
+Use Semantic Versioning where compatible with the product's release model. Document breaking changes, capabilities, fixes, migrations, compatibility, and known issues. After release, record incidents, monitoring outcome, rollback/recovery actions, and follow-ups.
 
-## 11. Release Approval
-The Founder retains final release approval authority. QA, reviewers, and OpenCode may provide recommendations and evidence but cannot replace the required approval.
-
-## 12. Post-Release
-Record release identifier, commit, deployment environment, approver, deployment outcome, incidents, and follow-up actions. Feed lessons into maintenance and continuous improvement.
-
-## 13. Approval
+## 11. Approval
 **Status: Draft – Under Review and Approval.**
