@@ -3,75 +3,44 @@
 | Field | Value |
 |---|---|
 | Document ID | REQ-STD-001 |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft – Under Review and Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
 ## 1. Purpose
-Define how requirements are elicited, analyzed, documented, prioritized, validated, approved, and traced throughout the project lifecycle.
+Define how requirements are elicited, analyzed, documented, validated, prioritized, baselined, changed, and traced.
 
-## 2. Requirement Categories
-- Business requirements: outcomes and value.
-- User requirements: user goals and needs.
-- Functional requirements: system behaviors and capabilities.
-- Non-functional requirements: quality attributes such as security, performance, reliability, usability, accessibility, and maintainability.
-- Interface requirements: APIs, integrations, and external contracts.
-- Data requirements: ownership, classification, retention, quality, and lifecycle.
-- Constraints: mandatory technical, legal, operational, or organizational limits.
+## 2. Categories and IDs
+Use stable IDs: BR (business), UR (user), FR (functional), NFR (quality/non-functional), IR (interface), DR (data), and CON (constraint). IDs must remain stable across revisions; do not recycle retired IDs.
 
-## 3. Identification and Structure
-Assign stable identifiers, for example:
-- `BR-###` for business requirements.
-- `UR-###` for user requirements.
-- `FR-###` for functional requirements.
-- `NFR-###` for non-functional requirements.
-- `DR-###` for data requirements.
-- `CON-###` for constraints.
-
-Each requirement should include statement, rationale, source, priority, owner, status, acceptance criteria, dependencies, and traceability links as applicable.
+## 3. Requirement Record
+Each requirement should include a unique ID, concise statement, rationale, source, owner, priority, status, acceptance criteria, dependencies, assumptions, verification method, and traceability links. Identify whether it is proposed, approved, deferred, rejected, or superseded.
 
 ## 4. Quality Criteria
-A good requirement is:
-- Necessary and aligned to an outcome.
-- Clear, singular, and unambiguous.
-- Feasible within known constraints.
-- Verifiable through inspection, analysis, demonstration, or test.
-- Consistent with other requirements.
-- Traceable to its source and downstream implementation.
-
-Avoid vague terms such as fast, secure, easy, or scalable unless measurable context is provided.
+Requirements must be necessary, outcome-aligned, singular, unambiguous, feasible, verifiable, consistent, and traceable. Avoid unmeasured terms such as fast, secure, easy, and scalable. Specify units, workload, conditions, thresholds, and measurement method where applicable.
 
 ## 5. Acceptance Criteria
-Acceptance criteria must describe observable outcomes and expected behavior, including relevant boundary and failure cases. Use Given/When/Then where it improves clarity. Criteria must be testable and must not prescribe implementation unnecessarily.
+Describe observable outcomes, normal and failure behavior, boundaries, permissions, and relevant data conditions. Use Given/When/Then when it improves clarity. Criteria must verify behavior without unnecessarily dictating implementation.
 
 ## 6. Prioritization
-Use an agreed prioritization method and record the rationale. A simple MoSCoW model may be used:
-- Must: essential for the agreed outcome.
-- Should: important but not essential.
-- Could: desirable if capacity permits.
-- Won't (this release): explicitly excluded from the current scope.
-
-Priorities are subject to Founder and stakeholder decisions.
+Use an agreed method such as MoSCoW and record rationale. The Founder or authorized product decision-maker owns business priority. Agents may recommend but cannot set material scope by themselves.
 
 ## 7. Validation and Baseline
-Validate requirements with relevant stakeholders for correctness, completeness, feasibility, consistency, and testability. Record approval and baseline version. Draft requirements must be clearly labeled and must not be treated as approved scope.
+Validate completeness, consistency, feasibility, testability, security/privacy implications, and stakeholder intent. Record the approving authority, date, version, and baseline identifier. Draft requirements are not implementation authority unless the Founder explicitly authorizes provisional work with boundaries.
 
 ## 8. Traceability
-Maintain links across:
-Business outcome → requirement → architecture decision/component → task/change → test → defect → release.
-
-Traceability should support impact analysis when a requirement changes.
+Maintain links: business outcome → requirement → architecture/ADR → task/change → test → defect → release. Traceability must support impact analysis and show requirements without implementation or tests, and tests without approved requirements.
 
 ## 9. Change Management
-Every proposed change must record reason, source, affected requirements, priority, dependencies, architecture impact, security and data impact, cost/schedule impact, test impact, and approval. Material changes require Founder approval before implementation.
+Every change request records source, rationale, affected IDs, priority, dependencies, architecture/security/data impact, cost/schedule impact, test impact, and approval. Material changes require Founder approval before implementation. Preserve prior baselines and record supersession rather than silently rewriting history.
 
-## 10. Non-Functional Requirements
-Specify measurable targets where possible, including workload assumptions, measurement conditions, thresholds, and verification methods. Where targets are not yet known, record the gap and decision owner.
+## 10. Non-Functional and Data Requirements
+Define measurable service, performance, availability, resilience, security, privacy, accessibility, retention, recovery, and maintainability targets as relevant. State workload assumptions and verification conditions. Unknown targets remain explicit decisions with an owner and due point.
 
-## 11. Requirements Deliverables
-Maintain a requirements specification, glossary, assumptions and constraints register, acceptance criteria, change log, and traceability matrix appropriate to project scale.
+## 11. Deliverables and Review
+Maintain a requirements specification, glossary, assumptions/constraints register, acceptance criteria, change log, and traceability matrix proportionate to project risk. Review the baseline when scope or context changes.
 
 ## 12. Approval
 **Status: Draft – Under Review and Approval.**
