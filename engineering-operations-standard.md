@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | OPS-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -43,4 +43,4 @@ Periodically assess whether agents and orchestration improve quality, speed, and
 Derive improvements from incidents, reviews, delivery data, retrospectives, and debt assessments. Each improvement has an owner, expected outcome, priority, and verification method.
 
 ## 12. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
