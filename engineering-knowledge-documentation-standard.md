@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | KMS-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -59,4 +59,4 @@ Link outcomes, requirements, ADRs, tasks, PRs, tests, defects, approvals, releas
 Do not store secrets, private keys, credentials, or unnecessary personal data in documentation. Apply repository access controls and classification. Review externally shared content for confidential information.
 
 ## 11. Review
-Assign an owner and review critical documentation when its subject changes and periodically based on risk. **Status: Draft – Under Review and Approval.**
+Assign an owner and review critical documentation when its subject changes and periodically based on risk. **Status: Approved by Founder on 2026-12-16.**
