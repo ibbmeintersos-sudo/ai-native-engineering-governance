@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | PERM-POL-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -99,4 +99,4 @@ On suspected unauthorized access, secret exposure, data loss, or harmful agent a
 OpenCode must enforce task-level boundaries and report violations or blocked actions. QA and independent reviewers may identify control failures but cannot authorize exceptions. Review this policy at least annually and after material security, tooling, or organizational changes.
 
 ## 12. Approval
-**Status: Draft – Under Review and Approval.** The permission levels, role matrix, and approval gates become binding only after explicit Founder approval.
+**Status: Approved by Founder on 2026-12-16.** The permission levels, role matrix, and approval gates become binding only after explicit Founder approval.
