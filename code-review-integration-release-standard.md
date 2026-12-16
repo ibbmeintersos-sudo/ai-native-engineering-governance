@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | REV-REL-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -46,4 +46,4 @@ Founder retains final release approval. QA, reviewers, and OpenCode provide evid
 Use Semantic Versioning where compatible with the product's release model. Document breaking changes, capabilities, fixes, migrations, compatibility, and known issues. After release, record incidents, monitoring outcome, rollback/recovery actions, and follow-ups.
 
 ## 11. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
