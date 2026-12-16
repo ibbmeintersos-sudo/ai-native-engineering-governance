@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | REQ-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -43,4 +43,4 @@ Define measurable service, performance, availability, resilience, security, priv
 Maintain a requirements specification, glossary, assumptions/constraints register, acceptance criteria, change log, and traceability matrix proportionate to project risk. Review the baseline when scope or context changes.
 
 ## 12. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
