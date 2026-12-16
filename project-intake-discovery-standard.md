@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | INT-STD-001 |
 | Version | 0.2 |
-| Status | Draft – Under Review and Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -46,4 +46,4 @@ The handoff to requirements engineering includes the decision record, approved d
 Repeat or update discovery when the problem, users, business case, constraints, risk, or external context materially changes.
 
 ## 10. Approval
-**Status: Draft – Under Review and Approval.**
+**Status: Approved by Founder on 2026-12-16.**
