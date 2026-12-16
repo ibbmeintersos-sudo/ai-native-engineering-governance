@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | ENG-CHARTER-001 |
-| Version | 0.2 |
-| Status | Approved |
+| Version | 0.3 |
+| Status | Under Review |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -43,7 +43,7 @@ Lower-level instructions cannot override higher authority. A draft, implementati
 
 **Specialized agents:** Requirements Analyst, Solution Architect, Developer, QA Engineer, and GPT Local Code Reviewer operate within assigned task and permission boundaries.
 
-**GitHub:** Version-controlled source of truth for approved code, policies, standards, project documentation, and recorded decisions. Drafts remain drafts until approved and identified as such.
+**GitHub:** The authoritative, version-controlled source of truth for approved company code, policies, standards, project documentation, and recorded decisions. The `main` branch of the designated repository is authoritative unless the Founder explicitly designates another branch or repository. Changes do not become approved merely through commits, pull requests, or merges. Explicit Founder approval is required for governance changes.
 
 ## 6. Lifecycle and Gates
 Default lifecycle:
@@ -73,4 +73,8 @@ Use stable IDs and record title, version, status, owner, dates where relevant, a
 Exceptions require a written rationale, scope, risk, compensating controls, owner, expiry, and Founder approval. Changes to approved company governance require review, version history, and explicit Founder approval. Preserve prior approved versions.
 
 ## 11. Review and Approval
-Review this charter at least annually and after material changes to company structure, operating model, or risk profile. **Status: Approved by Founder on 2026-12-16.** This charter is not binding until explicitly approved by the Founder.
+Review this charter at least annually and after material changes to company structure, operating model, or risk profile.
+
+**Status: Under Review.**
+
+The Version 0.2 baseline of this charter was approved by the Founder on 2026-12-16. This proposed Version 0.3 revision remains non-binding unless and until the Founder explicitly approves this exact revision through the authorized governance change-control process. The prior approved Version 0.2 remains the governing baseline until superseded or explicitly revoked.
