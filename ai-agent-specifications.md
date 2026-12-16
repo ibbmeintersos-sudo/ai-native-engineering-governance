@@ -82,4 +82,4 @@ Every assignment and handoff must include task ID, objective, source artifacts a
 Evaluate agents on correctness, evidence quality, traceability, security, completeness, calibration, rework, and permission compliance. Track false claims and missed risks. Output volume and speed alone are not quality measures.
 
 ## 11. Approval
-**Status: Approved by Founder on 2026-12-16.** These specifications become binding only after explicit Founder approval.
+**Status: Approved by Founder on 2026-12-16.** These specifications are approved and binding as of the recorded approval date.
