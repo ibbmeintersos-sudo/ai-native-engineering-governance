@@ -3,83 +3,100 @@
 | Field | Value |
 |---|---|
 | Document ID | PERM-POL-001 |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft – Under Review and Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
 
-## 1. Purpose
-Establish least-privilege access, security controls, and approval boundaries for humans, OpenCode, and specialized agents.
+## 1. Purpose and Applicability
+This policy defines authorization, least-privilege access, security controls, and approval boundaries for the Founder, OpenCode, specialized agents, and supporting services. It applies across local workspaces, repositories, CI/CD, test, staging, and production environments. It remains a draft and is not enforceable policy until explicitly approved by the Founder.
 
-## 2. Core Security Principles
-- Least privilege and need-to-know access.
-- Explicit authorization for consequential actions.
-- Separation of implementation, verification, review, and approval.
-- Secret minimization and secure handling.
-- Auditability of changes and privileged actions.
-- Default deny when permission is unclear.
+## 2. Authority and Authorization Model
+The authority order in ENG-CHARTER-001 governs all activity. A role description, tool capability, previous approval, or agent instruction is not by itself authorization for a specific action.
+
+Every authorization must be evaluated across all of these dimensions:
+- **Actor:** named person, agent, service identity, or automation.
+- **Action:** read, propose, create, modify, execute, publish, merge, deploy, delete, or administer.
+- **Resource:** exact repository, path, branch, system, dataset, credential, or service.
+- **Environment:** development, test, staging, or production.
+- **Scope:** task, permitted files, allowed commands, and explicit exclusions.
+- **Validity:** start, expiry, and revocation conditions.
+- **Evidence:** approving person, approval record, and execution/audit record.
+
+If any dimension is unclear, deny the action and escalate. Authorization must be explicit, narrow, and granted before execution.
 
 ## 3. Permission Levels
-The following levels are a proposed baseline and require Founder approval.
+These levels describe capability ceilings, not blanket grants.
 
-| Level | Name | General capability |
+| Level | Name | Capability ceiling |
 |---|---|---|
-| L0 | Observe | Read assigned context and produce analysis; no modifications. |
-| L1 | Propose | Prepare proposed changes or plans; no persistent execution. |
-| L2 | Modify | Modify authorized working files within a defined task. |
-| L3 | Execute | Run approved commands, tests, builds, and controlled integrations. |
-| L4 | Privileged | Perform high-impact operations only with explicit, action-specific human authorization. |
+| L0 | Observe | Read explicitly assigned information; produce analysis. |
+| L1 | Propose | Prepare drafts, plans, patches, or recommendations without applying persistent changes. |
+| L2 | Modify | Change explicitly assigned working files or a designated non-protected branch. |
+| L3 | Execute | Run specifically authorized commands, tests, builds, and controlled non-production integrations. |
+| L4 | Privileged | Perform explicitly approved high-impact actions, such as protected-branch operations, production changes, access administration, or destructive operations. |
 
-A level does not automatically grant every capability in that category. Scope, environment, resource, and task authorization still apply.
+A higher level does not automatically include every lower-level action on every resource. Resource scope, environment, action type, and task authorization remain mandatory.
 
-## 4. Proposed Role Matrix
+## 4. Role Baseline and Boundaries
 
-| Role | Default level | Allowed scope | Prohibited without explicit authorization |
+| Role | Default ceiling | Permitted baseline | Reserved / prohibited actions |
 |---|---:|---|---|
-| Founder | L4 | All company decisions and approvals | Subject to applicable law and platform controls |
-| Principal Engineering Advisor | L0–L1 | Shared artifacts, analysis, recommendations | Local execution, repository mutation, merge, release |
-| OpenCode Manager | L2–L3 | Orchestration and authorized local workflow | Bypassing approval gates or granting itself privileges |
-| Requirements Analyst | L0–L1 | Requirements and discovery artifacts | Product decisions reserved for Founder |
-| Solution Architect | L0–L1 | Architecture proposals and ADR drafts | Approving material architecture decisions |
-| Developer | L2–L3 | Assigned working-tree changes and approved commands | Production changes, unapproved destructive actions |
-| QA Engineer | L2–L3 | Test artifacts and approved test execution | Falsifying results or changing production data |
-| Local Code Reviewer | L0 | Read-only source and diff inspection | Any file modification or Git write action |
+| Founder | L4 | Company decisions, approvals, and authorization | Must still comply with law and platform safeguards. |
+| Principal Engineering Advisor | L0–L1 | Review shared evidence; advise and propose | No implied local access, repository mutation, merge, release, or execution. |
+| OpenCode Execution Manager | L2–L3 | Orchestrate authorized tasks and enforce boundaries | Cannot approve its own privileged actions, expand scope, or bypass Founder gates. |
+| Requirements Analyst | L0–L1 | Discovery and requirements drafts | Cannot approve business scope or resolve reserved decisions. |
+| Solution Architect | L0–L1 | Architecture proposals and ADR drafts | Cannot accept material ADRs on behalf of Founder. |
+| Developer | L2; L3 per task | Assigned working-tree changes and approved commands | No production action, protected-branch merge, or destructive action without separate approval. |
+| QA Engineer | L0–L2; L3 per task | Test design, test artifacts, authorized test execution | No production data mutation or self-approval of release. |
+| GPT Local Code Reviewer | L0 | Read-only source and diff inspection | No file, test, configuration, Git, or environment mutation. |
 
-## 5. Environment Boundaries
-Separate development, test, staging, and production environments. Production credentials and data must not be exposed to agents by default. Use synthetic or sanitized data where practical. Production access must be individually authorized, time-bounded, and logged.
+The Founder may authorize a narrowly scoped exception for a role. The exception does not permanently change the role baseline.
 
-## 6. Shell and Command Execution
-Commands must be scoped to the task and understood before execution. Review commands that delete, overwrite, change permissions, access external systems, install packages, or alter Git history. Destructive or privileged commands require explicit approval. Avoid broad shell commands when a narrower operation is available.
+## 5. Approval Matrix
 
-## 7. File System and Git
-Agents may access only authorized workspaces. The Local Code Reviewer is strictly read-only. Developers may modify assigned working-tree files but must not merge or push protected branches unless separately authorized. Do not rewrite shared history or delete branches without approval.
+| Action | Minimum authorization |
+|---|---|
+| Read approved project material | Assigned access under least privilege |
+| Modify task files in a working branch | Task authorization from OpenCode within Founder-approved scope |
+| Install dependencies or access external services | Explicit task scope and security review appropriate to risk |
+| Create branch or ordinary task commit | Authorized workflow and repository permissions |
+| Push to protected branch or merge | Explicit Founder authorization unless a separately approved policy defines a bounded automation rule |
+| Change permissions, secrets, security controls, or repository protections | Explicit, action-specific Founder approval |
+| Access production credentials or sensitive production data | Explicit, time-bounded Founder approval and approved secure mechanism |
+| Deploy to production, change production data, or perform destructive operation | Explicit, action-specific Founder approval |
+| Accept material residual security, data-integrity, or release risk | Founder or formally delegated authorized human; never the agent that created the risk |
 
-## 8. Network and External Services
-Network access should be disabled by default where unnecessary. External requests, downloads, package registries, APIs, and uploads must be limited to approved purposes. Do not transmit proprietary code, personal data, or secrets to unapproved services.
+Approval must state the action, resource, environment, scope, conditions, and expiry. Silence, urgency, prior approval for a different task, or a tool's ability to perform an action does not constitute approval.
 
-## 9. Secrets and Sensitive Data
-Never commit secrets. Use approved secret managers or environment injection. Do not print secrets in logs, prompts, reports, screenshots, or test output. If a secret is exposed, stop use, notify the Founder, rotate or revoke it, and assess exposure.
+## 6. Delegation and Execution Controls
+OpenCode may delegate only work within its own authorized scope. Each agent assignment must include task ID, objective, allowed inputs, output, files/resources, environment, permission ceiling, prohibited actions, acceptance criteria, and escalation conditions.
 
-## 10. Dependencies and Supply Chain
-Use trusted sources, pin or constrain versions where appropriate, review licenses and known vulnerabilities, and record material dependency changes. Do not install unreviewed packages into production environments.
+Delegation cannot increase permissions. Sub-delegation requires explicit authorization and must preserve the same or narrower constraints. Agents must stop when scope, authority, or safety is uncertain.
 
-## 11. Approval Gates
-Explicit Founder approval is required for:
-- Production deployment or production data changes.
-- Destructive data or infrastructure operations.
-- Permission escalation and access to sensitive resources.
-- Security-control changes or exceptions.
-- Material architecture or scope changes.
-- Protected-branch merge or release where company policy requires it.
+For L3/L4 operations, use command allowlists or narrow task-specific approval where feasible. Review commands that delete, overwrite, change permissions, alter Git history, access external systems, install software, or affect shared resources before execution.
 
-Approval must identify the action and scope; vague or historical approval is not sufficient for a materially different action.
+## 7. Environment, Repository, and Data Controls
+Separate development, test, staging, and production. Use isolated identities and credentials. Production credentials and data are denied to agents by default. Prefer synthetic or sanitized test data.
 
-## 12. Incident Response
-On suspected unauthorized access, secret exposure, data loss, or harmful agent action: stop the affected activity, preserve evidence, restrict access where safe, notify the Founder, and follow the incident process in OPS-STD-001.
+Protect the default branch with appropriate repository controls, required reviews/checks, and restricted administration. Agents must not force-push, rewrite shared history, disable protections, or delete branches without explicit approval.
 
-## 13. Exceptions
-Document the requested exception, business need, scope, risks, compensating controls, expiry, and Founder approval. Temporary exceptions must expire automatically where technically feasible.
+## 8. Secrets and Sensitive Information
+Never commit credentials, private keys, tokens, or secret configuration. Use an approved secret manager or secure environment injection. Do not expose secrets in prompts, logs, screenshots, reports, or test output. On suspected exposure: stop the affected activity, preserve evidence, notify the Founder, revoke or rotate the credential, and assess scope.
 
-## 14. Approval
-**Status: Draft – Under Review and Approval.** This policy and its proposed permission matrix are not active until explicitly approved by the Founder.
+Transmit proprietary code, personal data, or confidential information only to approved services for an authorized purpose. Apply data minimization and retention limits.
+
+## 9. Audit and Evidence
+Record authorization and execution for privileged or material actions. Records should include actor, timestamp, task, resource, action, environment, approval reference, result, and relevant commit/deployment identifiers. Logs must not contain secrets. Keep records in an approved, access-controlled location with retention appropriate to risk and legal obligations.
+
+## 10. Exceptions, Revocation, and Incidents
+An exception must state business need, exact scope, risk, compensating controls, owner, approver, start, expiry, and review date. Expired permissions must cease; revoke earlier when task completion, role change, suspected compromise, or business need ends. Temporary exceptions should expire automatically where feasible.
+
+On suspected unauthorized access, secret exposure, data loss, or harmful agent action: stop the affected activity, preserve evidence, contain safely, notify the Founder, and follow OPS-STD-001.
+
+## 11. Compliance and Review
+OpenCode must enforce task-level boundaries and report violations or blocked actions. QA and independent reviewers may identify control failures but cannot authorize exceptions. Review this policy at least annually and after material security, tooling, or organizational changes.
+
+## 12. Approval
+**Status: Draft – Under Review and Approval.** The permission levels, role matrix, and approval gates become binding only after explicit Founder approval.
