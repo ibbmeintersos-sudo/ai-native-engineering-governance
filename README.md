@@ -12,7 +12,7 @@
 
 Version 0.2 is a structured revision of the Version 0.1 working drafts in this repository. The initial package was reconstructed from project context and summaries, not recovered verbatim from the original twelve Writing Blocks.
 
-The Founder approved all twelve governance documents at Version 0.2 on 2026-12-16. The approval evidence is available in Pull Request #1 and its associated commit history. Pull Request #1 was merged into `main`; therefore, `main` contains the current approved Version 0.2 governance baseline.
+The Founder approved all twelve governance documents at Version 0.2 on 2026-12-16. The approval evidence is available in Pull Request #1 and its associated commit history. Pull Request #1 was merged into `main`. The current approved baseline is the Engineering Operating Charter Version 0.3 and the eleven other governance documents Version 0.2, as stated in the package metadata above.
 
 Version 0.3 contains approved documentation corrections limited to repository status, provenance, approval-path information, and the identified approval-text contradiction. It does not change the substantive policies approved in Version 0.2. The Engineering Operating Charter is Version 0.3; the other eleven documents remain at Version 0.2.
 
@@ -46,8 +46,8 @@ The approved Version 0.2 governance baseline establishes:
 
 - **Version 0.2 approval:** Founder approval on 2026-12-16 for all twelve governance documents; recorded in Pull Request #1 and its associated commit history.
 - **Version 0.2 integration:** Pull Request #1 was merged into `main` with merge commit `8f8f2e4ba42f74e89f0b0df4837609729f9d3e1f`.
-- **Version 0.3 approval:** Founder approval on 2026-12-17 for the documentation corrections in the Engineering Operating Charter and this README; recorded through Pull Request #2 and its associated merge commit.
-- **Version 0.3 merge commit:** `e630c425ef61c39d9847d81581567e4861391707`.
+- **Version 0.3 initial content integration:** Pull Request #2, merged with commit `e630c425ef61c39d9847d81581567e4861391707`.
+- **Version 0.3 Founder approval and approval-metadata finalization:** Founder approval on 2026-12-17, recorded in Pull Request #3 and its associated merge commit `93e957bae2c5b4e90cb7b61a07487695dc3cc8c6`.
 
 The merge records repository integration; it is not, by itself, a substitute for the explicit Founder approval required for governance changes.
 
@@ -63,7 +63,7 @@ A commit, pull request, review, or merge does not independently grant policy app
 
 ## Repository Branches
 
-- `main`: authoritative branch containing the approved Version 0.2 baseline.
+- `main`: authoritative branch containing the current approved governance baseline: Engineering Operating Charter Version 0.3 and eleven other documents Version 0.2.
 - `governance-review-v0.2`: historical review branch associated with the Version 0.2 approval and integration.
 - `governance-corrections-v0.3`: historical branch containing the approved Version 0.3 documentation corrections.
 
