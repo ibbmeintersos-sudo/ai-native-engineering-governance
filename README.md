@@ -2,7 +2,7 @@
 
 **Package status:** Founder-approved governance baseline  
 **Governance package revision:** Version 0.3  
-**Approved document versions:** Engineering Operating Charter Version 0.3; ten other governance documents Version 0.2  
+**Approved document versions:** Engineering Operating Charter Version 0.3; eleven other governance documents Version 0.2  
 **Version 0.3 approval date:** 2026-12-17  
 **Authoritative source:** `main` branch  
 **Owner:** Founder  
