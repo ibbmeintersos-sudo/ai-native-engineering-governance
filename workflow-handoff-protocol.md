@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | WFH-PRO-001 |
-| Version | 0.2 |
-| Status | Approved |
+| Version | 0.3 |
+| Status | Draft — Pending Founder Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -22,6 +22,27 @@ Every task must identify task ID, objective/business context, source requirement
 
 ## 4. Definition of Ready
 A task is Ready only when objective, scope, owner, inputs, acceptance criteria, dependencies, and permission boundary are sufficiently clear. Material ambiguity must be resolved or explicitly recorded with an authorized decision to proceed under uncertainty.
+
+### 4.1 Pre-Execution Impact Assessment and Plan Alignment
+Before a task moves to Ready or execution begins, its task record must contain a proportionate impact assessment. OpenCode is responsible for ensuring that the assessment is recorded and sufficiently complete; the technical analysis may be prepared by the designated advisor or task owner.
+
+The assessment must identify, as applicable:
+
+- The intended change, its objective, scope, exclusions, and explicitly permitted files, components, systems, and environments.
+- Artifacts expected to be modified, artifacts requiring inspection only, and relevant upstream/downstream dependencies or cross-document references.
+- Potential effects on requirements, architecture, interfaces, security, permissions, data, tests, operations, cost, and schedule.
+- Material assumptions, uncertainties, known gaps, risks, and unresolved decisions.
+- Acceptance criteria and the evidence or verification needed to demonstrate completion.
+- A rollback, recovery, or containment approach where the change could cause material disruption or data/configuration impact.
+- Required approvals and any conditions that prohibit or pause execution.
+
+The depth of assessment must be proportionate to the task's risk and scope. A small, isolated, low-risk task may use a concise assessment; a change affecting shared interfaces, security, data, infrastructure, production, or multiple governed artifacts requires explicit dependency and impact analysis. This protocol does not require a separate reviewer or additional agent for every task.
+
+Before execution, OpenCode must compare the proposed execution plan and assigned work against the recorded assessment. The plan must preserve the approved objective, scope, exclusions, permission boundary, dependencies, acceptance criteria, and required approvals. Any newly identified affected artifact, material dependency, risk, scope expansion, or changed assumption must be recorded and assessed before the relevant work proceeds. Where the change is material, obtain the required approval before implementation. Do not silently expand scope or treat an execution plan as authorization.
+
+If the assessment is materially incomplete, contradictory, or cannot establish a safe and authorized execution boundary, the task must remain Proposed or be marked Blocked until the deficiency is resolved or an authorized decision to proceed under explicitly recorded uncertainty is obtained.
+
+The assessment and plan-alignment record must be retained with the task evidence so that QA and independent review can verify what was considered before execution and whether the delivered change stayed within that boundary.
 
 ## 5. Definition of Implemented
 Implementation is complete when the Developer reports the change, affected files, requirement links, commands actually run, test results, migrations/configuration impact, known limitations, and evidence. Implemented does not mean tested, reviewed, integrated, or released.
@@ -48,4 +69,6 @@ Mark Blocked with cause, impact, evidence, options, owner, and decision required
 Assess changes for requirement, architecture, cost, schedule, security, data, test, and dependency impact. Obtain required approval before implementing material scope changes. Close only after acceptance evidence, required approvals, traceability, documentation, and follow-up ownership are recorded.
 
 ## 13. Approval
-**Status: Approved by Founder on 2026-12-16.**
+**Status: Draft — Pending Founder Approval.**
+
+This Version 0.3 revision is proposed and does not supersede the Founder-approved Version 0.2 until explicitly approved by the Founder.
