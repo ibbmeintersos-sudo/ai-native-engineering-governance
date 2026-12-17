@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | ENG-CHARTER-001 |
 | Version | 0.4 |
-| Status | Draft — Pending Founder Approval |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -97,6 +97,6 @@ Exceptions require a written rationale, scope, risk, compensating controls, owne
 ## 11. Review and Approval
 Review this charter at least annually and after material changes to company structure, operating model, or risk profile.
 
-**Status: Draft — Pending Founder Approval.**
+**Status: Approved by Founder on 2026-12-17.**
 
-This Version 0.4 document is a proposed revision of the approved Version 0.3 charter. It does not supersede the approved Version 0.3 baseline unless and until the Founder explicitly approves the revision through the company's governance change-control process.
+This Version 0.4 revision was explicitly approved by the Founder on 2026-12-17 and supersedes the Version 0.3 charter.
