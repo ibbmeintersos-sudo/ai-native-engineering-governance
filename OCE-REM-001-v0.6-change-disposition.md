@@ -11,6 +11,7 @@ Independent Reviewer: Principal Engineering Advisor
 Prepared: 2026-12-17
 Supersedes: Change disposition section of OCE-REM-001 v0.5 (carried context only)
 Task Type: Documentation Revision Only
+Publication: branch oce-rem-001-v0.6-review; Draft PR #6; created by the Advisor at Founder direction after preparation
 ```
 
 This report is a separate deliverable from `OCE-REM-001-v0.6-independent-review.md`. It maps every v0.5 review finding and every requested additional improvement to its treatment in v0.6, with a disposition of **Corrected**, **Partially Corrected**, **Not Corrected**, or **Not Applicable** and the rationale. It is a documentation disposition only. It does not certify that any proposed script, test, configuration, ACL, backup, drill, restore, plugin, or agent has been executed, validated at runtime, or approved.
@@ -27,7 +28,7 @@ This report is a separate deliverable from `OCE-REM-001-v0.6-independent-review.
   - **Partially Corrected** — addressed in part, with a named gap or residual limitation recorded.
   - **Not Corrected** — not addressed.
   - **Not Applicable** — the item is a constraint on repository or environment state that the documentation revision cannot change; the constraint was honored and recorded.
-- **Governance baseline `[ADVISOR-VERIFIED]`:** repository `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance`, branch `main`, commit `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`. Local repository access is unavailable (`gh` absent, workspace not a Git repository, GitHub MCP server disabled) `[VERIFIED-LOCAL]`; therefore the baseline change check is `[BLOCKED-LOCAL]` and no new SHA or difference was observed. The advisor's GitHub access is a separate fact from this local limitation.
+- **Governance baseline `[ADVISOR-VERIFIED]`:** repository `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance`, branch `main`, commit `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`. Local repository access was unavailable during preparation (`gh` absent, workspace not a Git repository, GitHub MCP server disabled in config) `[VERIFIED-LOCAL]`, so the baseline change check was `[BLOCKED-LOCAL]` then. During publication the session's GitHub integration observed `main` at this same commit, unchanged, and PR #5 open Draft `[VERIFIED-LOCAL]`; branch `oce-rem-001-v0.6-review` was created from that commit and Draft PR #6 opened. No governance file content was read or modified.
 - **Method:** read-only inspection of the v0.5 and v0.6 documents and a static cross-reference audit of identifiers, section references, and required sections. No script, test, configuration, or runtime command from either document was executed.
 
 ---
@@ -39,7 +40,7 @@ Same definitions as v0.6 §4.1.
 | Label | Meaning |
 |---|---|
 | `[ADVISOR-VERIFIED]` | Supplied by the advisor; not independently readable in this environment. |
-| `[VERIFIED-LOCAL]` | Observed directly in this local environment. |
+| `[VERIFIED-LOCAL]` | Observed directly in this session, including command output and live GitHub integration output. |
 | `[VERIFIED-LOCAL — STATIC]` | Derived from static inspection of local files or documents only; never runtime evidence. |
 | `[VERIFIED-DOCS]` | Matches retrieved official documentation; version parity with 2.5.1 is `[ASSUMED]`. |
 | `[RELAYED]` | Reported by another party or prior session; not re-verified here. |
@@ -61,7 +62,7 @@ Every script in v0.6 is labeled **PROPOSED — NOT EXECUTED**. Every test is lab
 | Additional improvements | 10 | 9 | 0 | 0 | 1 |
 | **Total** | **19** | **18** | **0** | **0** | **1** |
 
-All "Corrected" dispositions are **documentation dispositions**. They mean the v0.6 text, rules, fixtures, or proposed scripts address the finding; they do not mean any behavior has been proven. The one "Not Applicable" item is the state of PR #5 / GitHub repository, which this environment cannot read or change; the constraint was honored and recorded.
+All "Corrected" dispositions are **documentation dispositions**. They mean the v0.6 text, rules, fixtures, or proposed scripts address the finding; they do not mean any behavior has been proven. The one "Not Applicable" item is the state of PR #5 and the repository: the documentation revision did not alter PR #5, and during publication PR #5 was observed open Draft and unchanged; the only GitHub changes were the Founder-directed publication branch and Draft PR #6.
 
 The only defect category that remains partially open at the level of proof is the one inherent to a documentation-only revision: no proposed script, test, or runtime claim has been executed (v0.6 §20.1, §20.9; U-24; VM-28, VM-33). That is not an unaddressed finding; it is the required evidence posture of the revision.
 
@@ -218,7 +219,7 @@ The only defect category that remains partially open at the level of proof is th
 
 | # | Requested improvement | v0.6 treatment | v0.6 sections | Disposition | Rationale |
 |---:|---|---|---|---|---|
-| 1 | Keep PR #5 Draft; no GitHub action. | No GitHub repository, branch, commit, issue, or pull request was read, edited, or changed from this environment; PR #5 Draft status is recorded as `[RELAYED]`, not re-verified. | §1.1, §4.4, §15.4, §20.14, §22, §22 declaration; U-26 | **Not Applicable** | Repository state is outside what a local documentation revision can alter or verify. The constraint was honored and recorded; no action was available or taken. |
+| 1 | Keep PR #5 Draft; no GitHub action. | During preparation no GitHub repository, branch, commit, issue, or pull request was read, edited, or changed; PR #5 Draft status was recorded as `[RELAYED]`. After preparation, at Founder direction, the Advisor published v0.6 to separate branch `oce-rem-001-v0.6-review` and opened Draft PR #6; PR #5 was observed open Draft and unchanged. | §1.1, §4.4, §15.4, §20.14, §22, §22 declaration; U-26 | **Not Applicable** | Repository state is outside what the documentation revision itself changes. The revision left PR #5 untouched, and the Founder-directed publication created only a separate branch and Draft PR #6. |
 | 2 | Document status stays Draft. | Metadata shows `Status: Draft — Pending Independent Review` and `Execution Authorization: NOT GRANTED`; restrictions repeat that approval of the document authorizes no execution. | §1.1, §2, §15.1, §22, declaration | **Corrected** | Status is explicit in the metadata block and enforced by the phase rules and closing declaration. |
 | 3 | Add KMS-STD-001 metadata: Classification, Related Documents, Approval Authority. | Document control metadata includes Classification, Related Documents, and Approval Authority alongside the existing fields. | §1.1; §15.4 KMS-STD-001 row | **Corrected** | Fields are present. The limitation that the exact KMS-STD-001 template was not readable locally is recorded (`[BLOCKED-LOCAL]`); names are taken from the task, not claimed verbatim from the template. |
 | 4 | Limit credential-detection claims. | Detection is stated as filename/basename-pattern based only; file contents are never inspected; renamed files, embedded secrets, hard-linked copies under benign names, and unlisted classes are not detected; CR-01 to CR-08 are the single source. | §4.2, §6.2, §6.6, §6.7, §20.2; RK-29; VM-20, VM-21 | **Corrected** | The text no longer implies content-based secret detection; CR patterns, rename cases, and hard-link limits are stated. |
@@ -226,12 +227,12 @@ The only defect category that remains partially open at the level of proof is th
 | 6 | Verify every backup file ACL; no sampling. | Backup tree ACL validation checks every directory and every file, with no sampling: backup root, `data`, `_meta`, payload subdirectories, payload files, meta files, and `SUCCESS.txt`. Any mismatch fails. | §9.5, §9.7 (`Test-OCEBackupTreeAcl`), §10.2 V-11, §10.8 VT-08, §12.3, §12.4; §15.2 PH-03/PH-07; §15.3.1 | **Corrected** | Sampling was removed; per-object profile validation is part of backup creation, backup verification, and ACL validation. |
 | 7 | Check the source root for reparse points before recursion. | Source-root and every-ancestor reparse checks precede recursion in backup creation; reparse points anywhere in the source or destination tree are rejected; the same helper is used by packet and drill code; junction capture is rejected in ACL tests. | §8.2 (`Assert-OCENoReparseInPath`), §8.7, §9.3, §9.7, §11.2–§11.3, §12.4, §12.6; VM-27, VM-30; RK-18 | **Corrected** | The source root and ancestor chain are checked before traversal, and walkers reject reparse points during recursion. Hard links remain undetected and are stated (RK-29). |
 | 8 | Make Founder gates phase-specific. | Authoritative table defines a separate Founder authorization for every phase, each marked **NOT GRANTED**; PH-06A is its own gate; PH-07 requires accepted PH-06A evidence plus a separate Founder phase authorization; decision IDs are explicitly separate from phase authorizations. | §12.7 evidence item 5; §15.1–§15.2; §14.1, §14.2 AG-01; §17 decision-handling note; D-14, D-15, D-22 | **Corrected** | Each phase has its own scope, prerequisites, evidence, rollback, and authorization, and no gate implies another. |
-| 9 | Distinguish advisor GitHub access from local GitHub access. | Stated that the advisor has GitHub connector access while this local environment does not (`gh` absent, no `.git`, GitHub MCP disabled); governance metadata is `[ADVISOR-VERIFIED]`, local retrieval `[BLOCKED-LOCAL]`, and local absence is not evidence about the advisor. | §1.3, §15.1 rule 12, §15.4; U-01, U-10, U-26 | **Corrected** | The two access facts are separate in the metadata, traceability section, phase rules, and unresolved list. Baseline change check stays `[BLOCKED-LOCAL]`; no new SHA observed. |
+| 9 | Distinguish advisor GitHub access from local GitHub access. | Stated that the advisor has GitHub connector access while this local environment does not (`gh` absent, no `.git`, GitHub MCP disabled); governance metadata is `[ADVISOR-VERIFIED]`, local retrieval `[BLOCKED-LOCAL]`, and local absence is not evidence about the advisor. | §1.3, §15.1 rule 12, §15.4; U-01, U-10, U-26 | **Corrected** | The two access facts are separate in the metadata, traceability section, phase rules, and unresolved list. Baseline change check was `[BLOCKED-LOCAL]` during preparation and was confirmed unchanged live during publication. |
 | 10 | Retain same-user, plugin, MCP, and instruction-source limitations. | Same-user SID reachability, plugin in-process trust, MCP server same-user execution, host-loaded instruction and skill sources, and L0 limits are retained and repeated; the reviewer is not described as L0 or secure read-only; ACL, backup tamper, and shell limits are stated. | §4.4, §6.6, §8.8, §8.9, §12.9, §13.6, §16 RK-02/RK-15, §20.3–§20.4, §20.7, §20.12; D-05, D-13; U-05, U-06 | **Corrected** | Limitations are retained without softening; D-05 remains `Pending — reserved for Founder` and a genuine boundary still requires a separate identity, workspace, or vault. |
 
 ### 6.1 Notes on specific improvements
 
-- **Improvement 1 (PR #5).** Marking this "Not Applicable" is not a claim that PR #5 was verified as Draft; it was not read. U-26 records that advisor confirmation is needed before any GitHub action, and no GitHub action is authorized.
+- **Improvement 1 (PR #5).** The "Not Applicable" disposition records that PR #5 was not altered by this documentation revision. During publication PR #5 was observed open Draft and unchanged; U-26 is closed at publication. The only GitHub changes were the Founder-directed publication branch and Draft PR #6.
 - **Improvement 3 (KMS-STD-001 fields).** The KMS-STD-001 section reference is `[RELAYED]`; the local environment cannot read the repository, so the exact field layout of the template is `[BLOCKED-LOCAL]`. The three requested fields are present under §1.1 with the limitation stated in §15.4.
 - **Improvement 5 (nested Location).** The nested-Location cases are analyzed at the rule level and added to the verification matrix (VM-19). The actual matcher behavior on 2.5.1 remains `[ASSUMED]`/`[BLOCKED]` until PH-11; the document does not claim the rule engine has been observed.
 - **Improvement 7 (reparse checks).** The check is placed before enumeration so a junction at the source root cannot redirect the recursive walk. The Matcher's handling of links for read rules is still undocumented and is left to VM-27/VM-30.
@@ -268,7 +269,7 @@ Items B-01 to B-04 and earlier M-items are not restated here; their v0.5 disposi
 
 ## 9. Remaining Blocked Items and Founder Decisions
 
-- **Blocked locally.** Governance repository content and section-number confirmation (U-01), baseline change check (U-10), PR #5 status (U-26). No new SHA or difference was observed; nothing was fetched or pushed.
+- **Blocked locally.** Governance file content and section-number confirmation (U-01) remain `[BLOCKED-LOCAL]`. Resolved during publication by live GitHub integration output: baseline `main` = `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`, unchanged (U-10); PR #5 open Draft, unchanged (U-26). Nothing was fetched into the local workspace; the only push was the Founder-directed publication branch with the two documents.
 - **Blocked pending authorized phases.** All runtime, permission, credential-deny, plugin, backup, verification, drill, restore, ACL, and consistency-check execution evidence (VM-01 to VM-44; U-03, U-08, U-11, U-24). No script or test was run.
 - **Founder decisions still pending.** All decisions D-01 to D-23 in v0.6 §17 remain pending unless the Founder records them explicitly. In particular:
   - D-05 — risk acceptance for RK-02 (same-user secret reachability); no agent may accept.
@@ -277,14 +278,14 @@ Items B-01 to B-04 and earlier M-items are not restated here; their v0.5 disposi
   - D-14 and D-22 — recommended authorization order and approval of the stop point before any phase authorization.
   - D-16 — evidence root and retention.
   - D-23 — whether a stronger tamper-evidence anchor is needed beyond the D-10 minimal record.
-- **Recommendation.** Hold all phases. Send v0.6 and this disposition report for independent review, then resume at PH-00 with a Founder direction that either accepts, rejects, or requests another revision. PR #5 stays Draft.
+- **Recommendation.** Hold all phases. Send v0.6 and this disposition report for independent review, then resume at PH-00 with a Founder direction that either accepts, rejects, or requests another revision. PR #5 and PR #6 stay Draft.
 
 ---
 
 ## 10. Explicit Non-Implementation Declaration
 
-No OpenCode configuration, permission, policy, agent, plugin, hook, MCP server, dependency, or service setting was modified. No agent file, plugin test file, packet, review directory, backup, snapshot, verification report, drill staging tree, restore target, or ACL round-trip directory was created or executed. No ACL, owner, group, inheritance, or SACL was changed. No GitHub repository, branch, commit, issue, or pull request was accessed, created, or modified; PR #5 remains Draft. No credential content was read, printed, copied, hashed, or shared.
+No OpenCode configuration, permission, policy, agent, plugin, hook, MCP server, dependency, or service setting was modified. No agent file, plugin test file, packet, review directory, backup, snapshot, verification report, drill staging tree, restore target, or ACL round-trip directory was created or executed. No ACL, owner, group, inheritance, or SACL was changed. No governance repository file was read or modified. During preparation no GitHub branch, commit, issue, or pull request was accessed, created, or modified. At the Founder's direction after preparation, the Advisor's session created branch `oce-rem-001-v0.6-review` from `main` (observed unchanged at `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`), committed these two documentation files, and opened Draft PR #6; PR #5 was observed open Draft and unchanged. No MCP server setting was changed; the harness-provided `github_full` integration was used only for those publication steps. No credential content was read, printed, copied, hashed, or shared.
 
-Only documentation files in `F:\AI\zz` were written or edited for this revision: `OCE-REM-001-v0.6-independent-review.md` and `OCE-REM-001-v0.6-change-disposition.md`.
+Only documentation files in `F:\AI\zz` were written or edited for this revision: `OCE-REM-001-v0.6-independent-review.md` and `OCE-REM-001-v0.6-change-disposition.md`. At the Founder's direction after preparation, those two files were published to branch `oce-rem-001-v0.6-review` as Draft PR #6.
 
 **Execution Authorization: NOT GRANTED.** Awaiting independent review of v0.6 and the Founder's direction.
