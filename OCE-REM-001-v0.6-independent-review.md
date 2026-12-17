@@ -13,12 +13,13 @@ Supersedes: OCE-REM-001 v0.5
 Prior Verdicts: v0.4 NOT APPROVED — REVISION REQUIRED; v0.5 findings B-08–B-11 and M-01–M-05 are the mandatory inputs to this revision [RELAYED]
 Target Environment: OpenCode Desktop / CLI v2.5.1 on Windows
 Task Type: Documentation Revision Only
-PR #5: branch reported by GitHub as ibbmeintersos-sudo-patch-1; must remain Draft; no GitHub action performed
+PR #5: branch ibbmeintersos-sudo-patch-1; observed open Draft; unchanged
+Publication: branch oce-rem-001-v0.6-review; Draft PR #6; created by the Advisor at Founder direction after preparation
 ```
 
-**Governance access distinction.** The governance metadata below is supplied through the Principal Engineering Advisor's GitHub access and is `[ADVISOR-VERIFIED]` / `[RELAYED]`; no governance file was read from GitHub in this local environment. Locally, `gh` is not on PATH `[VERIFIED-LOCAL]`, `F:\AI\zz\.git` does not exist `[VERIFIED-LOCAL]`, and the GitHub MCP server is disabled in `opencode.jsonc` `[VERIFIED-LOCAL]`. This local limitation says nothing about the Advisor's GitHub access. No governance section text is quoted or claimed as inspected.
+**Governance access distinction.** The governance metadata below is supplied through the Principal Engineering Advisor's GitHub access and is `[ADVISOR-VERIFIED]` / `[RELAYED]`; no governance file content was read from GitHub in this local environment. Locally, `gh` is not on PATH `[VERIFIED-LOCAL]`, `F:\AI\zz\.git` does not exist `[VERIFIED-LOCAL]`, and the GitHub MCP server is disabled in `opencode.jsonc` `[VERIFIED-LOCAL]`. For publication only, the Advisor's session used its GitHub integration to read repository refs and PR state, create branch `oce-rem-001-v0.6-review`, commit these two documents, and open Draft PR #6; no governance file content was read or modified `[VERIFIED-LOCAL]`. This local limitation says nothing about the Advisor's GitHub access. No governance section text is quoted or claimed as inspected.
 
-**Baseline change check.** The authoritative baseline specified for this revision is commit `0c4bfe40dba989a9fffe7cf21f5eb623614d155d` on `main` of `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance`. Because this environment has no authenticated or working GitHub retrieval path, the current remote HEAD could not be checked. No new SHA or difference was observed. The specified baseline is used unchanged and is not silently replaced. If the Advisor finds that `main` has moved from this SHA, work stops and the new SHA and differences are reported before this document is relied on.
+**Baseline change check.** The authoritative baseline specified for this revision is commit `0c4bfe40dba989a9fffe7cf21f5eb623614d155d` on `main` of `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance`. Local retrieval was unavailable during preparation `[BLOCKED-LOCAL]`. During publication the session's GitHub integration observed `main` at `0c4bfe40dba989a9fffe7cf21f5eb623614d155d` `[VERIFIED-LOCAL]`: no new SHA and no difference. Branch `oce-rem-001-v0.6-review` was created from that commit. The specified baseline is used unchanged and is not silently replaced. If `main` has moved from this SHA before approval, work stops and the new SHA and differences are reported before this document is relied on.
 
 ---
 
@@ -40,7 +41,7 @@ PR #5: branch reported by GitHub as ibbmeintersos-sudo-patch-1; must remain Draf
 | Prepared | 2026-12-17 | Session date |
 | Supersedes | `OCE-REM-001 v0.5` | Revision lineage |
 | Target Environment | OpenCode Desktop / CLI v2.5.1 on Windows | Version file `[VERIFIED-LOCAL]`; exact rule behavior `[ASSUMED]` |
-| PR #5 | Branch `ibbmeintersos-patch-1`, reported by GitHub as `ibbmeintersos-sudo-patch-1`; must remain **Draft** | `[RELAYED]`; live PR state not verifiable locally `[BLOCKED-LOCAL]`; not merged, edited, or changed |
+| PR #5 | Branch `ibbmeintersos-sudo-patch-1`; open **Draft**; must remain Draft | `[RELAYED]` initially; observed open Draft live during publication `[VERIFIED-LOCAL]`; not merged, edited, or changed |
 | Handling | Do not attach credential file contents; do not print secret values; share with the Advisor and Founder only | §6 and §10 |
 
 ### 1.2 Revision history
@@ -63,9 +64,10 @@ PR #5: branch reported by GitHub as ibbmeintersos-sudo-patch-1; must remain Draf
 | Baseline commit | `0c4bfe40dba989a9fffe7cf21f5eb623614d155d` | `[ADVISOR-VERIFIED]` |
 | Local `gh` CLI | Not installed; `Get-Command gh` returned nothing | `[VERIFIED-LOCAL]` |
 | Local workspace Git repository | `F:\AI\zz\.git` does not exist | `[VERIFIED-LOCAL]` |
-| Local GitHub MCP | `github_full` is `disabled: true` in `opencode.jsonc` | `[VERIFIED-LOCAL]` |
+| Local GitHub MCP | `github_full` is `disabled: true` in `opencode.jsonc`; publication used the Advisor session's GitHub integration | `[VERIFIED-LOCAL]` |
+| Publication | Branch `oce-rem-001-v0.6-review` from `main`; initial commits `3973cca89351` and `84681aecbc14`; Draft PR #6 `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance/pull/6`; later commits on the same branch record this publication note; PR #5 open Draft and unchanged | `[VERIFIED-LOCAL]` (live GitHub integration output) |
 | Governance documents named in task | ENG-CHARTER-001 v0.3; AGENT-SPEC-001 v0.2; PERM-POL-001 v0.2; WFH-PRO-001 v0.2; INT-STD-001 v0.2; REQ-STD-001 v0.2; ARC-STD-001 v0.2; DEV-STD-001 v0.2; TST-STD-001 v0.2; REV-REL-001 v0.2; KMS-STD-001 v0.2; OPS-STD-001 v0.2 — all Approved | `[ADVISOR-VERIFIED]`; contents `[BLOCKED-LOCAL]` |
-| Baseline-change verification | Not possible locally; no new SHA observed; baseline used without replacement | `[BLOCKED-LOCAL]` |
+| Baseline-change verification | Confirmed during publication: `main` at `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`, unchanged; no difference | `[VERIFIED-LOCAL]` (live GitHub integration output); local check had been `[BLOCKED-LOCAL]` |
 
 The mapping of v0.6 sections to these documents is in §15.4. It is an alignment statement, not a compliance certification. Any conflict between this document and the governance text, once verified, is resolved by the governance text and the Founder.
 
@@ -73,7 +75,7 @@ The mapping of v0.6 sections to these documents is in §15.4. It is an alignment
 
 ## 2. Executive Summary
 
-v0.6 is a targeted correction of v0.5. It addresses blocking findings **B-08 to B-11**, major risks **M-01 to M-05**, and the ten additional improvements required by the task. No configuration, ACL, plugin, agent, MCP connection, dependency, service, backup, restore, or GitHub content was changed. Every proposed script and test remains **not executed**.
+v0.6 is a targeted correction of v0.5. It addresses blocking findings **B-08 to B-11**, major risks **M-01 to M-05**, and the ten additional improvements required by the task. No configuration, ACL, plugin, agent, MCP connection, dependency, service, backup, or restore was changed, and no governance repository file was modified. At the Founder's direction after preparation, the Advisor published these two documents to an independent branch and opened Draft PR #6; PR #5 remains Draft and unchanged. Every proposed script and test remains **not executed**.
 
 ### 2.1 Headline corrections
 
@@ -85,7 +87,7 @@ v0.6 is a targeted correction of v0.5. It addresses blocking findings **B-08 to 
 - **M-02 — Plugin factory and tests.** The complete proposed factory code is provided, with no undefined `log()`/`getBootstrap()` placeholders. An event contract specifies trigger, event name, payload, expected count, and failure behavior for every emitted event. The test suite is aligned to those events and extended to 18 tests, including hook-registration failure and injection-error events. All remain `[RECOMMENDED] — NOT EXECUTED`.
 - **M-03 — Force-push claims.** Protection claims are limited to the exact literal `git push` forms with configured policy patterns. Alternate option ordering, `--force-with-lease` placement, `git.exe`, aliases, variables, shell evaluation, command wrappers, and equivalent commands are documented as uncovered or unverified. No universal prevention is claimed.
 - **M-05 — Verification report placement.** Backup directories are immutable after `SUCCESS`. Verification writes its report outside the backup, under `%LOCALAPPDATA%\opencode-evidence\backup-verification\`, and never writes inside `_meta\`. Backup creation writes all creation-time metadata before `SUCCESS` and applies the final ACL before the marker is validated. The integrity calculation is unaffected by report placement.
-- **Additional improvements.** Document metadata now includes Classification, Related Documents, and Approval Authority; PR #5 is recorded as Draft with no GitHub action; credential-detection claims are limited to the canonical pattern list; nested configuration locations are covered by relative fail-safe rules; the source root is checked for reparse points before any recursive traversal; phase gates are explicit; advisor and local GitHub access are distinguished; all same-user, plugin, MCP, and instruction-source limitations are retained.
+- **Additional improvements.** Document metadata now includes Classification, Related Documents, and Approval Authority; PR #5 remains Draft and unchanged, and v0.6 is published only through independent branch `oce-rem-001-v0.6-review` as Draft PR #6; credential-detection claims are limited to the canonical pattern list; nested configuration locations are covered by relative fail-safe rules; the source root is checked for reparse points before any recursive traversal; phase gates are explicit; advisor and local GitHub access are distinguished; all same-user, plugin, MCP, and instruction-source limitations are retained.
 
 ### 2.2 What v0.6 does not establish
 
@@ -193,7 +195,7 @@ The official OpenCode pages `/docs/permissions/`, `/docs/agents/`, `/docs/plugin
 | Label | Meaning |
 |---|---|
 | `[ADVISOR-VERIFIED]` | Supplied by the independent advisor or task input as governance metadata; not independently verified in this environment. |
-| `[VERIFIED-LOCAL]` | Actual local inspection in this environment: file metadata/read, command output, or log line. Does not imply runtime behavior unless stated. |
+| `[VERIFIED-LOCAL]` | Actual direct inspection in this session: file metadata/read, command output, log line, or live GitHub integration output. Does not imply runtime behavior unless stated. |
 | `[VERIFIED-LOCAL — STATIC]` | Derived qualifier: static source inspection only. Never runtime verification. |
 | `[VERIFIED-DOCS]` | Derived qualifier: official OpenCode documentation read in the prior session. Documentation evidence, never runtime verification on v2.5.1. |
 | `[RELAYED]` | Relayed from v0.5, a prior session, task input, or a third party; not re-inspected here. |
@@ -232,7 +234,7 @@ The seven required labels are `[ADVISOR-VERIFIED]`, `[VERIFIED-LOCAL]`, `[RELAYE
 ### 4.4 Limitations of this revision
 
 - No runtime test, plugin test, config parse, ACL change, backup, restore drill, ACL round-trip, or MCP activation was performed.
-- No GitHub content was read, created, or modified locally; governance baseline-change verification is `[BLOCKED-LOCAL]`.
+- No GitHub content was read, created, or modified locally during preparation. At the Founder's direction after preparation, the Advisor's session published these two documents to branch `oce-rem-001-v0.6-review` as Draft PR #6 and observed `main` unchanged at the baseline commit and PR #5 open Draft; no governance file content was read or modified. Governance section text confirmation remains `[BLOCKED-LOCAL]`.
 - Credential contents were not reproduced. The only credential key ever inspected was the key name `password` in `service.json`; its value was not printed.
 - The credential search was targeted, not exhaustive; the canonical policy covers only documented filename and path classes.
 - Official documentation is not version-pinned to 2.5.1.
@@ -4066,7 +4068,7 @@ No service was queried, stopped, started, or restarted for this document. Stop/r
 9. No agent, plugin, script, or operator may self-authorize a phase or treat a general instruction to "proceed" as gate approval.
 10. Phase authorization records are separate from decision IDs `D-01` onward. A recorded decision is not a phase authorization.
 11. "Verified backup" means a PH-03 backup with a PH-04 passed report. A backup that merely exists is not verified.
-12. The advisor's GitHub access and the local environment's lack of GitHub access are distinct. The baseline change check remains `[BLOCKED-LOCAL]` until the advisor verifies the current commit SHA.
+12. The advisor's GitHub access and the local environment's lack of GitHub access are distinct. The baseline change check was `[BLOCKED-LOCAL]` during local preparation and was confirmed unchanged live during publication (`main` = `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`). It must be re-checked before any approval if `main` may have moved.
 
 ### 15.2 Authoritative phase definitions and gates
 
@@ -4145,7 +4147,7 @@ The rows below are historical references kept for traceability. They quote incor
 
 ### 15.4 Governance traceability
 
-**Source metadata.** Repository `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance`, branch `main`, baseline commit `0c4bfe40dba989a9fffe7cf21f5eb623614d155d` `[ADVISOR-VERIFIED]`. The local environment cannot read the repository (`gh` absent, no `.git`, GitHub MCP disabled) `[VERIFIED-LOCAL]`; the baseline change check is `[BLOCKED-LOCAL]`, and no new SHA or difference was observed. The advisor has GitHub connector access; that is not evidence about this local environment, and local absence of access says nothing about the advisor.
+**Source metadata.** Repository `https://github.com/ibbmeintersos-sudo/ai-native-engineering-governance`, branch `main`, baseline commit `0c4bfe40dba989a9fffe7cf21f5eb623614d155d` `[ADVISOR-VERIFIED]`. The local environment could not read the repository during preparation (`gh` absent, no `.git`, GitHub MCP disabled in config) `[VERIFIED-LOCAL]`. During publication the session's GitHub integration observed `main` at the baseline commit `[VERIFIED-LOCAL]`; no new SHA or difference. The advisor has GitHub connector access; that is not evidence about this local environment, and local absence of access says nothing about the advisor. No governance file content was read.
 
 | Document ID | Version | Status | Supplied section reference `[RELAYED]` | Local verification | v0.6 mapping |
 |---|---:|---|---|---|---|
@@ -4169,7 +4171,7 @@ The rows below are historical references kept for traceability. They quote incor
 - Formal L0 mapping for the reviewer is `[BLOCKED]` until the governance text is read and the isolation question is settled (§8.8).
 - The KMS-STD-001 metadata fields (Classification, Related Documents, Approval Authority) are recorded in §1.1 using the field names supplied in the task. The exact KMS-STD-001 template was not readable locally `[BLOCKED-LOCAL]`; field names are not claimed to match the template verbatim.
 - If the Advisor reads the repository and finds a conflict with this document, the governance text and the Founder's direction prevail.
-- No GitHub branch, commit, issue, pull request, or file was created, edited, or queried from this environment.
+- During preparation no GitHub branch, commit, issue, pull request, or file was created, edited, or queried. At the Founder's direction after preparation, the Advisor's session created branch `oce-rem-001-v0.6-review`, committed these two documents, and opened Draft PR #6; no governance file was edited and PR #5 was unchanged.
 
 ### 15.5 Consistency-check procedure (documentation check only)
 
@@ -4513,7 +4515,7 @@ Every row is a **future** verification unless its current-evidence column says o
 
 **Recovery order after a failed phase.** (1) Stop immediately; do not run dependent phases. (2) Preserve backup, staging, snapshot, and evidence directories; do not overwrite or delete them. (3) Record what failed and which files or ACLs were already changed. (4) Report to the Founder. (5) Rollback requires a new explicit authorization naming the rollback action. (6) If rollback itself fails, keep the snapshot and backups, do not improvise manual repairs, and escalate.
 
-**What cannot be rolled back.** Deletions performed under PH-13; prompt text, logs, or messages already delivered to a model or session; any credential exposure (report the incident without reproducing content); remote provider state; and GitHub actions (none performed for this revision).
+**What cannot be rolled back.** Deletions performed under PH-13; prompt text, logs, or messages already delivered to a model or session; any credential exposure (report the incident without reproducing content); remote provider state; and GitHub actions (the only GitHub actions of this revision are the Founder-directed publication of these two documents to branch `oce-rem-001-v0.6-review` and Draft PR #6; closing or deleting them requires a separate explicit direction and is not part of phase rollback).
 
 ---
 
@@ -4528,11 +4530,11 @@ Every row is a **future** verification unless its current-evidence column says o
 7. **Shell policy is best-effort.** The seven policy patterns are textual and literal; aliases, quoting, variables, `eval`, wrappers, `git.exe`, option reordering, and equivalent commands are not covered. Force-push claims stop at the exact literal forms in §7.7 (M-03, RK-16, RK-25).
 8. **MCP and package supply chain not audited.** The enabled `localweb` server and the Superpowers package contents were not audited in this revision (U-14).
 9. **Scripts are proposals, not validated code.** All PowerShell and JavaScript proposals were written and reviewed as text only; they were not parsed, linted, or run. Syntax errors or .NET API mistakes are possible until an authorized phase validates them (U-24).
-10. **Governance text not read locally.** Governance metadata is `[ADVISOR-VERIFIED]`; supplied section references are `[RELAYED]` starting points; the baseline change check is `[BLOCKED-LOCAL]` (U-01, U-10).
+10. **Governance text not read locally.** Governance metadata is `[ADVISOR-VERIFIED]`; supplied section references are `[RELAYED]` starting points; the baseline commit was confirmed unchanged live during publication (`main` = `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`); governance file content and section-text confirmation remain `[BLOCKED-LOCAL]` (U-01, U-10).
 11. **Evidence directories are not hardened.** Reports and ACL-RT-1 run directories under `%LOCALAPPDATA%\opencode-evidence\` inherit user-profile ACLs and contain paths, filenames, and non-credential hashes (RK-26; D-16).
 12. **Hard links are not detected.** Reparse points are rejected by creators and walkers, but hard links are not; a hard-linked secret under a benign name would be copied (RK-29).
 13. **Plugin factory is not live.** The current 168-line plugin is unchanged; the proposed factory and 18 tests are `[RECOMMENDED] — NOT EXECUTED`. Prior log evidence applies only to the current plugin (VM-31, VM-32).
-14. **No GitHub action.** PR #5 was not checked, edited, or changed; its Draft status is `[RELAYED]`. Baseline commit verification remains with the advisor (U-26).
+14. **GitHub actions limited to publication.** PR #5 was observed open Draft and unchanged (not edited, merged, or closed). During publication, at the Founder's direction, the Advisor's session created branch `oce-rem-001-v0.6-review` from `main`, committed these two documents, and opened Draft PR #6; `main` was observed unchanged at the baseline commit. No governance file was edited.
 15. **Phase-reference checking is documentation-only.** `Test-OCEPhaseReferences.ps1` cannot judge whether prose describes a phase correctly and was not executed for this revision.
 
 ---
@@ -4550,7 +4552,7 @@ Every row is a **future** verification unless its current-evidence column says o
 | U-07 | Reparse point and hard link handling by the read matcher is undocumented | `[ASSUMED]` | Creators reject reparse points; VM-27 and VM-30 record matcher behavior |
 | U-08 | ACL capture/restore scripts are untested; inherited ACEs depend on the parent; owner restore needs privilege; SACL is not restored | `[RECOMMENDED] — NOT EXECUTED` | Run ACL-RT-1 under **PH-06A** on a disposable tree before PH-07 (D-06, D-15, D-20) |
 | U-09 | Backup manifests are not tamper-evident against the same user | `[BLOCKED]` | D-10 out-of-band record; D-23 separate identity or immutable storage |
-| U-10 | Baseline commit change check cannot be performed locally | `[BLOCKED-LOCAL]` | Advisor verifies `main` is still at `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`; if moved, stop and report SHA and differences |
+| U-10 | Baseline commit change check could not be performed locally during preparation; confirmed live during publication | Closed at publication: `main` = `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`, unchanged `[VERIFIED-LOCAL]` (live GitHub integration output) | Re-check if `main` may have moved before approval; if moved, stop and report SHA and differences |
 | U-11 | Plugin factory seam is not applied; 18 tests are not executed; export shape remains `[ASSUMED]` relative to the documented `Plugin.define` form | `[BLOCKED]` (not executed) | PH-08 implementation and test run |
 | U-12 | The server is assumed to call `setup` once; double registration would run hooks twice | `[ASSUMED]` | Observe registration count in PH-11 (VM-31) |
 | U-13 | The literal `skills` path is machine- and user-specific | Kept literal `[VERIFIED-LOCAL]` | A portability change requires a separately verified revision |
@@ -4566,7 +4568,7 @@ Every row is a **future** verification unless its current-evidence column says o
 | U-23 | Whether a workflow fragment or script auto-approval exists in the current setup is unverified | `[ASSUMED]` | Review under PH-15 (RK-03) |
 | U-24 | PowerShell 5.1 and JavaScript proposals were not parsed, linted, or executed | `[RECOMMENDED] — NOT EXECUTED` | Reviewer and the first authorized phase validate scripts on disposable paths before real use |
 | U-25 | `node --test` on Node 22.18 with ESM `.mjs` is documented but was not run | `[VERIFIED-DOCS]` / not executed | PH-08 first test run (VM-28) |
-| U-26 | PR #5 Draft status and branch name cannot be verified locally | `[RELAYED]` / `[BLOCKED-LOCAL]` | Advisor confirms before any GitHub action; no GitHub action is authorized |
+| U-26 | PR #5 Draft status and branch name could not be verified locally during preparation; observed live during publication | Closed at publication: PR #5 open Draft, branch `ibbmeintersos-sudo-patch-1`, unchanged; Draft PR #6 opened on branch `oce-rem-001-v0.6-review` `[VERIFIED-LOCAL]` (live GitHub integration output) | Re-check if repository state may have changed; PR #5 and PR #6 stay Draft; no merge is authorized |
 
 **Dependencies.** No phase in §15 is authorized. PH-03 needs U-02 resolved first and D-07; PH-01 needs a verified backup (PH-03 + PH-04) and D-01; PH-06A is standalone and must pass and be accepted before PH-07; PH-07 needs D-06, D-12 and the accepted PH-06A evidence; PH-08 needs D-11 and a verified backup; PH-09 needs D-04, D-13 and a verified backup; PH-10 needs D-08; PH-11 depends on the phases whose behavior it verifies; PH-12 and PH-13 require their own maintenance or destructive authorizations.
 
@@ -4587,7 +4589,7 @@ The following restrictions bind any future implementation derived from this docu
 9. **No restore without prerequisites.** Actual restoration requires PH-06 authorization, a verified backup, a passed PH-05 drill, a fresh verified pre-restore backup of the live config, and a stopped service under PH-12. The restore script never overwrites credential-class files.
 10. **No MCP activation outside PH-10.** Keep `gdrive_full` and `github_full` disabled. Any new MCP server requires explicit explore deny rules, credential deny ordering review, and a re-evaluated permission matrix.
 11. **No dependency changes outside PH-14.** Do not install, update, or re-pin packages; do not run `npm install` against the config directory.
-12. **No GitHub operations from this environment.** Do not create, edit, query, or push to the governance repository or any other repository. Do not install `gh` outside PH-14/PH-15. PR #5 remains Draft. Governance section references remain starting points until confirmed.
+12. **GitHub operations are limited to the Founder-directed publication.** The only GitHub operations performed were reading repository refs and PR state, creating branch `oce-rem-001-v0.6-review`, committing these two documents, and opening Draft PR #6. No further GitHub operation is authorized from this environment, including merging any PR, editing PR #5, or changing `main`. Do not install `gh` outside PH-14/PH-15. PR #5 and PR #6 remain Draft. Governance section references remain starting points until confirmed.
 13. **Service and destructive operations are separate.** No service stop, restart, or cleanup of staging, backups, snapshots, packets, agent files, test directories, or old artifacts without the matching PH-12 or PH-13 authorization and an explicit path list.
 14. **Evidence discipline.** Do not label static analysis, plans, or documentation reading as runtime verification. Every claim carries its evidence label. If a test was not run, say so. Never fabricate a hash, log line, script output, or test result.
 15. **RK-02 is not accepted by any agent.** It remains `Open — Founder Risk Acceptance Required` until the Founder records D-05 explicitly.
@@ -4603,8 +4605,8 @@ The following restrictions bind any future implementation derived from this docu
 
 ### Explicit Non-Implementation Declaration
 
-No OpenCode configuration was modified. No agent, plugin, hook, policy, permission, test file, script file, or dependency was created, edited, or executed outside the documentation files of this revision. No ACL, ownership, or inheritance was changed. No backup, verification, restore, restore drill, or ACL round-trip was run. No MCP server was enabled or queried. No service was stopped or restarted. No GitHub repository, branch, commit, issue, or pull request was read, created, modified, or changed; PR #5 remains Draft. No credential content was printed, copied, hashed, or shared.
+No OpenCode configuration was modified. No agent, plugin, hook, policy, permission, test file, script file, or dependency was created, edited, or executed outside the documentation files of this revision. No ACL, ownership, or inheritance was changed. No backup, verification, restore, restore drill, or ACL round-trip was run. No MCP server configuration was enabled or changed; the session used the harness-provided `github_full` integration for publication reads and uploads. No service was stopped or restarted. No governance repository file was read or modified. During preparation no GitHub branch, commit, issue, or pull request was read, created, or changed. At the Founder's direction after preparation, the Advisor's session created independent branch `oce-rem-001-v0.6-review` from `main` (observed at `0c4bfe40dba989a9fffe7cf21f5eb623614d155d`, unchanged), committed the two documentation files of this revision, and opened Draft PR #6; PR #5 was observed open Draft and remains unchanged. No credential content was printed, copied, hashed, or shared.
 
-This revision performed read-only local inspection (baseline facts carried from v0.5 and re-checked where stated in §3) and created or edited only two documentation files in `F:\AI\zz`: `OCE-REM-001-v0.6-independent-review.md` and `OCE-REM-001-v0.6-change-disposition.md`. Everything else in this document is a proposal.
+This revision performed read-only local inspection (baseline facts carried from v0.5 and re-checked where stated in §3), created or edited only two documentation files in `F:\AI\zz` (`OCE-REM-001-v0.6-independent-review.md` and `OCE-REM-001-v0.6-change-disposition.md`), and, at the Founder's direction after preparation, published those two files to branch `oce-rem-001-v0.6-review` as Draft PR #6. Everything else in this document is a proposal.
 
 **Execution Authorization: NOT GRANTED.** `[BLOCKED]` and `[BLOCKED-LOCAL]` items require a future, separately authorized phase or the advisor's review. Waiting for the Principal Engineering Advisor's independent review of v0.6 and the Founder's explicit direction.
