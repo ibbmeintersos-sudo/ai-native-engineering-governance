@@ -1,9 +1,9 @@
 # AI-Native Engineering Company — Governance Documentation
 
-**Package status:** Proposed documentation update — Pending Founder Approval  
-**Proposed governance package revision:** Version 0.4  
-**Current approved document baseline:** Engineering Operating Charter Version 0.4; Workflow and Handoff Protocol Version 0.2; ten other governance documents Version 0.2  
-**Current approved charter date:** 2026-12-17  
+**Package status:** Founder-approved governance baseline  
+**Governance package revision:** Version 0.4  
+**Approved document versions:** Engineering Operating Charter Version 0.4; Workflow and Handoff Protocol Version 0.3; ten other governance documents Version 0.2  
+**Version 0.4 approval date:** 2026-12-17  
 **Authoritative source:** `main` branch  
 **Owner:** Founder  
 **Language:** English
@@ -18,7 +18,7 @@ The Version 0.3 package corrections were approved on 2026-12-17 and recorded thr
 
 The Engineering Operating Charter was subsequently revised to Version 0.4. The Founder explicitly approved this revision on 2026-12-17. It was integrated through Pull Request #12 (merge commit `d8b568d7e7966671b114612493a311524f3eebe2`), and its approved status was recorded on `main` in commit `7a0d872f1ead622d6b8e757b446fb9aec9773f80`. The current approved charter is therefore Version 0.4; it supersedes Version 0.3.
 
-This proposed Version 0.4 package update adds a pre-execution impact assessment and execution-plan alignment gate to WFH-PRO-001, proposed as Version 0.3. It also aligns this README with the current approved charter and clearly distinguishes the current approved baseline from the pending proposal. The proposed WFH-PRO-001 Version 0.3 is not approved and does not supersede Version 0.2 unless and until the Founder explicitly approves it.
+The Version 0.4 package revision adds a pre-execution impact assessment and execution-plan alignment gate to WFH-PRO-001 Version 0.3 and aligns this README with the approved document baseline. The Founder explicitly approved WFH-PRO-001 Version 0.3 on 2026-12-17. It supersedes Version 0.2.
 
 ## Document Index
 
@@ -42,7 +42,7 @@ This proposed Version 0.4 package update adds a pre-execution impact assessment 
 The current approved document versions are:
 
 - ENG-CHARTER-001 — Version 0.4, Approved by Founder on 2026-12-17.
-- WFH-PRO-001 — Version 0.2, Approved by Founder on 2026-12-16.
+- WFH-PRO-001 — Version 0.3, Approved by Founder on 2026-12-17.
 - AGENT-SPEC-001, PERM-POL-001, INT-STD-001, REQ-STD-001, ARC-STD-001, DEV-STD-001, TST-STD-001, REV-REL-001, KMS-STD-001, and OPS-STD-001 — Version 0.2, Approved by Founder on 2026-12-16.
 
 The approved baseline establishes:
@@ -52,16 +52,16 @@ The approved baseline establishes:
 - Traceable Founder decisions, exceptions, and approvals.
 - Consistent document status and change-control rules.
 
-## Proposed Version 0.4 Package Changes
+## Version 0.4 Package Changes
 
-The proposed package revision contains the following changes:
+The approved package revision contains the following changes:
 
 - WFH-PRO-001 Version 0.3 adds a risk-proportionate pre-execution impact assessment and requires OpenCode to compare the execution plan against the recorded assessment before work begins.
-- README.md is aligned with the approved ENG-CHARTER-001 Version 0.4 and distinguishes approved document versions from the proposed WFH-PRO-001 Version 0.3.
+- README.md records the approved ENG-CHARTER-001 Version 0.4 and WFH-PRO-001 Version 0.3 baselines.
 
-No other governance document is changed by this proposal. ENG-CHARTER-001 Version 0.4 remains unchanged.
+No other governance document was changed in this package revision. ENG-CHARTER-001 Version 0.4 remains unchanged.
 
-**Proposal status:** Pending explicit Founder approval. Until that approval is recorded, the proposed WFH-PRO-001 Version 0.3 and package revision Version 0.4 are drafts; the approved WFH-PRO-001 Version 0.2 remains in force.
+**Approval status:** Founder-approved on 2026-12-17.
 
 ## Approval Evidence
 
@@ -69,7 +69,7 @@ No other governance document is changed by this proposal. ENG-CHARTER-001 Versio
 - **Version 0.2 integration:** Pull Request #1 was merged into `main` with merge commit `8f8f2e4ba42f74e89f0b0df4837609729f9d3e1f`.
 - **Version 0.3 documentation corrections:** Pull Request #2, merged with commit `e630c425ef61c39d9847d81581567e4861391707`; Founder approval and approval-metadata finalization recorded through Pull Request #3, merged with commit `93e957bae2c5b4e90cb7b61a07487695dc3cc8c6`.
 - **ENG-CHARTER-001 Version 0.4 approval:** Explicit Founder approval on 2026-12-17; integrated through Pull Request #12 with merge commit `d8b568d7e7966671b114612493a311524f3eebe2`. Approved status recorded on `main` in commit `7a0d872f1ead622d6b8e757b446fb9aec9773f80`.
-- **Proposed WFH-PRO-001 Version 0.3 and package revision Version 0.4:** Pending explicit Founder approval; no approval or integration into `main` is implied by this proposal or its pull request.
+- **WFH-PRO-001 Version 0.3 approval:** Explicit Founder approval on 2026-12-17; integrated through Pull Request #13 with merge commit `d1287b0b099dc89254c60f08d9723d3609f8d22a`. Approved status recorded on `main` in commit `3ad9dc7c6c4f3bf294da0d3d64e1d40e7a96d8e2`.
 
 A commit, pull request, review, or merge records repository activity; none independently substitutes for the explicit Founder approval required for governance changes.
 
@@ -85,9 +85,9 @@ A commit, pull request, review, or merge does not independently grant policy app
 
 ## Repository Branches
 
-- `main`: authoritative branch containing the current approved baseline: ENG-CHARTER-001 Version 0.4, WFH-PRO-001 Version 0.2, and ten other governance documents Version 0.2.
+- `main`: authoritative branch containing the current approved baseline: ENG-CHARTER-001 Version 0.4, WFH-PRO-001 Version 0.3, and ten other governance documents Version 0.2.
 - `governance-review-v0.2`: historical review branch associated with the Version 0.2 approval and integration.
 - `governance-corrections-v0.3`: historical branch containing the approved Version 0.3 documentation corrections.
-- `wfh-pro-001-v0.3-readme-baseline-20261217`: proposal branch for WFH-PRO-001 Version 0.3 and this README alignment; not authoritative.
+- `wfh-pro-001-v0.3-readme-baseline-20261217`: historical proposal branch merged through Pull Request #13; not authoritative.
 
 The Founder may explicitly designate a different authoritative branch or repository. Until then, `main` remains authoritative.
