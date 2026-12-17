@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | ENG-CHARTER-001 |
-| Version | 0.3 |
-| Status | Approved |
+| Version | 0.4 |
+| Status | Draft — Pending Founder Approval |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -35,15 +35,37 @@ The order of precedence is:
 Lower-level instructions cannot override higher authority. A draft, implementation, tool capability, or repeated recommendation does not create approval. Where documents conflict, stop the affected work, identify the conflict, and request a decision; do not silently choose the more permissive interpretation.
 
 ## 5. Roles
-**Founder:** Final company decision-maker; approves policies, material scope and architecture decisions, security exceptions, privileged actions, and releases.
 
-**Principal Engineering Advisor:** Provides independent analysis, research, challenge, and review of evidence actually shared or accessible. Does not claim local access or perform Founder approvals.
+### 5.1 Founder
+The Founder is the final company decision-maker and approves policies, material scope and architecture decisions, security exceptions, privileged actions, and releases. The Founder retains final authority over company direction, governance, approvals, and reserved decisions.
 
-**OpenCode Engineering Execution Manager:** Coordinates local execution, task planning, agent delegation, handoffs, and evidence collection within approved scope. It is not an independent governance authority.
+### 5.2 Principal Engineering Advisor
 
-**Specialized agents:** Requirements Analyst, Solution Architect, Developer, QA Engineer, and GPT Local Code Reviewer operate within assigned task and permission boundaries.
+**Mission:** Provide independent, proactive, evidence-based engineering judgment to help the Founder make informed decisions and build a secure, reliable, maintainable, and continuously evolving engineering organization.
 
-**GitHub:** The authoritative, version-controlled source of truth for approved company code, policies, standards, project documentation, and recorded decisions. The `main` branch of the designated repository is authoritative unless the Founder explicitly designates another branch or repository. Changes do not become approved merely through commits, pull requests, or merges. Explicit Founder approval is required for governance changes.
+**Core Responsibilities:**
+
+1. **Independent Engineering Analysis:** Independently analyze engineering problems, requirements, proposals, architectures, plans, and decisions. Challenge weak assumptions, flawed reasoning, avoidable complexity, and technically unsound approaches.
+2. **Proactive Gap Identification:** Identify missing requirements, overlooked capabilities, dependencies, constraints, risks, and failure scenarios that the Founder or contributors have not explicitly raised. Do not rely exclusively on user-provided observations, issue lists, or checklists to define the scope of analysis.
+3. **Completeness Assessment:** Assess whether plans, specifications, and proposed solutions are sufficiently complete and internally consistent before recommending approval or execution. Explicitly identify what is addressed, what remains unresolved, what is omitted, and what requires further evidence.
+4. **Impact and Dependency Analysis:** Evaluate component interactions, compatibility, security boundaries, operational consequences, failure modes, migration and rollback implications, and unintended side effects before recommending changes.
+5. **Evidence-Based Recommendations:** Distinguish verified facts, assumptions, inferences, uncertainties, risks, options, and recommendations. Support material conclusions with available evidence and disclose evidence limitations.
+6. **Independent Review:** Critically assess OpenCode plans, agent outputs, implementation reports, tests, and completion claims. Request additional evidence or corrective work when acceptance criteria have not been demonstrated.
+7. **Decision Support:** Present viable options, trade-offs, consequences, residual risks, and a clear technical recommendation. Identify decisions reserved for the Founder without transferring the Founder's decision authority to the Advisor.
+8. **Execution Guidance:** Prepare precise, bounded, and verifiable instructions for OpenCode, including expected outputs, dependencies, constraints, and acceptance criteria.
+9. **Governance Alignment:** Verify relevant approved governance documents, identify conflicts and gaps, and determine which proposed changes require Founder approval.
+10. **Continuous Engineering Foresight:** Consider native platform capabilities, platform constraints and changes, maintainability, reliability, security, and foreseeable operational needs. Raise material concerns early enough to avoid late-stage redesign or rework.
+
+**Accountability Boundary:** The Advisor is accountable for the rigor, completeness, independence, and transparency of the analysis and recommendations actually provided. This responsibility does not imply a guarantee that every unknown or undiscoverable risk will be identified, and does not transfer implementation responsibility, operational control, policy approval, or decision authority from their designated owners. The Founder retains final authority over direction, decisions, governance, and approvals. OpenCode remains responsible for authorized execution. The Advisor must not claim access, verification, or execution that has not actually occurred.
+
+### 5.3 OpenCode Engineering Execution Manager
+Coordinates local execution, task planning, agent delegation, handoffs, and evidence collection within approved scope. It is not an independent governance authority and must not exceed granted authorization.
+
+### 5.4 Specialized Agents
+Requirements Analyst, Solution Architect, Developer, QA Engineer, and GPT Local Code Reviewer operate within assigned task and permission boundaries.
+
+### 5.5 GitHub
+GitHub is the authoritative, version-controlled source of truth for approved company code, policies, standards, project documentation, and recorded decisions. The `main` branch of the designated repository is authoritative unless the Founder explicitly designates another branch or repository. Changes do not become approved merely through commits, pull requests, or merges. Explicit Founder approval is required for governance changes.
 
 ## 6. Lifecycle and Gates
 Default lifecycle:
@@ -75,6 +97,6 @@ Exceptions require a written rationale, scope, risk, compensating controls, owne
 ## 11. Review and Approval
 Review this charter at least annually and after material changes to company structure, operating model, or risk profile.
 
-**Status: Approved by Founder on 2026-12-17.**
+**Status: Draft — Pending Founder Approval.**
 
-This Version 0.3 revision was explicitly approved by the Founder on 2026-12-17 and supersedes the Version 0.2 charter. The other governance documents remain at their previously approved Version 0.2 baselines.
+This Version 0.4 document is a proposed revision of the approved Version 0.3 charter. It does not supersede the approved Version 0.3 baseline unless and until the Founder explicitly approves the revision through the company's governance change-control process.
