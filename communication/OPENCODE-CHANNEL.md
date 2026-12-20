@@ -12,11 +12,13 @@
 
 This procedure governs task and report exchange through the existing `communication/` directory. It does not create a second repository, a live connection, or live synchronization.
 
-A single Founder-authorized Stage A discovery-only Automation is permitted as a narrow exception: use OpenCode's native `every` trigger at five-minute intervals with a read-only `code` action to inspect `communication/tasks/` on the authoritative `main` branch, but only while the relevant OpenCode process/service is running. This is scheduled polling, not push delivery or live synchronization.
+A Founder-authorized Stage A discovery-only Automation is permitted as a narrow exception: use OpenCode's native `every` trigger at five-minute intervals with a read-only `code` action to inspect `communication/tasks/` on the authoritative `main` branch, but only while the relevant OpenCode process/service is running. This is scheduled polling, not push delivery or live synchronization.
 
 - OpenCode fetches channel updates from GitHub when starting relevant work.
 - The Stage A discovery Automation may only identify files matching `Op-Auto-TASK-*-not.md`. It must ignore `Op-Man-*` files and all other states. It must not claim or rename a task, write task files, dispatch work, execute tasks, change task states, or publish recurring per-poll reports.
-- The Automation must not be treated as authorization for Stage B, Stage C, task execution, or any additional Automation.
+- **Stage B — Claim-only** may be performed only under a separate, explicit Founder-authorized task. The test may claim only the specifically named test task by changing its state from `not` to `in-progress` and recording claim metadata, using the conditional compare-and-swap protocol in AUTO-001 against the exact `main` SHA previously read. It must test competing claim attempts and branch movement. A rejected or uncertain claim must never dispatch or execute the task.
+- Stage B is limited to claim-protocol validation. It does not authorize task objective execution, recurring automatic claims, conversion of the Stage A polling Automation into an execution worker, or Stage C. Any such work requires separate explicit Founder authorization.
+- The presence of an `Op-Auto` task, its filename, or a status field is not authorization. The Stage B task must identify the exact test task, repository, branch, permitted paths/actions, exclusions, validity, acceptance evidence, and stop conditions.
 - ChatGPT reads committed files in a later conversation turn.
 - The Founder remains the only authority for Founder-reserved decisions and approvals.
 - The presence of a task file does not authorize execution.
