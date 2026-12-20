@@ -4,11 +4,12 @@
 |---|---|
 | Document ID | AUTO-001 |
 | Version | 0.1 |
-| Status | Proposed — pending Founder review |
+| Status | Approved — Founder-approved implementation baseline |
 | Owner | Founder |
 | Prepared by | ChatGPT |
 | Target | OpenCode Automation and the existing governance repository communication channel |
 | Source baseline | `main` at `632b5117e77c0732e9dbf61a92941bcd79e99399` |
+| Approval record | `communication/decisions/DECISION-20261221-001-approve-auto-001.md` |
 | Classification | Internal |
 | Language | English |
 
