@@ -99,7 +99,8 @@ A status is a report of workflow state, not an approval.
 This is an asynchronous GitHub-based channel, not a live connection:
 - OpenCode must fetch/pull to receive new messages.
 - ChatGPT must read the repository in a conversation turn to see new commits.
-- No background monitoring, instant notification, or automatic synchronization is implied.
+- No live synchronization or instant notification is implied.
+- **Founder-authorized Stage A exception:** one OpenCode native Automation may poll this repository's `main` branch every five minutes for discovery only, while the relevant OpenCode process/service is running. It may list and identify only `Op-Auto-TASK-*-not.md` files under `communication/tasks/`. It must not claim, rename, modify, dispatch, or execute tasks, and must ignore all `Op-Man-*` files and every task state other than `not`. This exception does not authorize Stage B, Stage C, task execution, or additional automations.
 
 Use clear commit messages, for example:
 - `comm(channel): add TASK-...`
