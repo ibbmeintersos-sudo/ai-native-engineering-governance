@@ -10,9 +10,13 @@
 
 ## 1. Scope and Model
 
-This procedure governs task and report exchange through the existing `communication/` directory. It does not create a second repository, a live connection, background monitoring, or automatic synchronization.
+This procedure governs task and report exchange through the existing `communication/` directory. It does not create a second repository, a live connection, or live synchronization.
+
+A single Founder-authorized Stage A discovery-only Automation is permitted as a narrow exception: use OpenCode's native `every` trigger at five-minute intervals with a read-only `code` action to inspect `communication/tasks/` on the authoritative `main` branch, but only while the relevant OpenCode process/service is running. This is scheduled polling, not push delivery or live synchronization.
 
 - OpenCode fetches channel updates from GitHub when starting relevant work.
+- The Stage A discovery Automation may only identify files matching `Op-Auto-TASK-*-not.md`. It must ignore `Op-Man-*` files and all other states. It must not claim or rename a task, write task files, dispatch work, execute tasks, change task states, or publish recurring per-poll reports.
+- The Automation must not be treated as authorization for Stage B, Stage C, task execution, or any additional Automation.
 - ChatGPT reads committed files in a later conversation turn.
 - The Founder remains the only authority for Founder-reserved decisions and approvals.
 - The presence of a task file does not authorize execution.
