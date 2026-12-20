@@ -59,7 +59,7 @@ Write:
 
 6. Created `communication/reports/REPORT-20261220-001-channel-smoke-test.md` on `main` in a single commit containing only this file.
 7. Read the published report back from GitHub and verified its content.
-8. Appended a short publication addendum to this report recording the publication commit SHA (same file, separate commit).
+8. Appended a short publication addendum to this report recording the publication commit SHA and read-back evidence (same file, separate commit).
 
 ## 6. Results
 
@@ -68,8 +68,8 @@ Write:
 | Exact task retrieved from specified repository and branch | Yes — path and blob SHA in Section 3 |
 | README and operating procedure read from `main` | Yes — both blob SHAs in Section 3 |
 | Report created at exact required path | Yes — `communication/reports/REPORT-20261220-001-channel-smoke-test.md` |
-| Publication commit SHA | Recorded in the addendum (Section 12) |
-| Report read back from GitHub | Verified in the addendum (Section 12) |
+| Publication commit SHA | `81531b6e20f5299632871417550c04908a010399` |
+| Report read back from GitHub | Yes — pre-addendum version read back at blob SHA `c364cfc31bb79f71b89b17a2fb0110177f95b3c5` (6126 bytes); evidence in Section 12 |
 
 ## 7. Files Changed
 
@@ -82,6 +82,7 @@ No other file, branch, pull request, release, repository setting, governance doc
 - `gh auth status` — confirmed authenticated as `ibbmeintersos-sudo` (token value not logged).
 - `gh api repos/ibbmeintersos-sudo/ai-native-engineering-governance/commits/main --jq .sha` — returned `9278382582297c6702e8193075be9a91ed0c8a8d`.
 - `gh api repos/ibbmeintersos-sudo/ai-native-engineering-governance/contents/communication/reports/REPORT-20261220-001-channel-smoke-test.md --jq .sha` — returned HTTP 404 before the write, confirming the path did not exist.
+- `gh api repos/ibbmeintersos-sudo/ai-native-engineering-governance/commits/main --jq .sha` and commit query filtered by the report path — returned publication commit `81531b6e20f5299632871417550c04908a010399`.
 - GitHub MCP reads: task file, README, operating procedure, commit list, reports directory listing, repository metadata.
 - GitHub MCP write: this report. GitHub MCP read-back: published report content.
 
@@ -96,8 +97,8 @@ No other file, branch, pull request, release, repository setting, governance doc
 - [x] Exact task retrieved from the specified repository and branch.
 - [x] Required channel instructions read.
 - [x] One report created at the exact response path.
-- [x] Report read back from GitHub (evidence in the addendum).
-- [x] Evidence and resulting commit SHA recorded (addendum).
+- [x] Report read back from GitHub (evidence in Section 12).
+- [x] Evidence and resulting commit SHA recorded (Section 6 and Section 12).
 
 ## 11. Scope Not Performed
 
@@ -109,7 +110,21 @@ No other file, branch, pull request, release, repository setting, governance doc
 
 ## 12. Publication Addendum
 
-Pending. Appended immediately after publication to record the publication commit SHA and the read-back evidence.
+### 12.1 Publication
+
+- Publication commit: `81531b6e20f5299632871417550c04908a010399` on `main`, containing only this report file, with message `comm(channel): publish REPORT-20261220-001 channel smoke test`.
+- Published report blob SHA: `c364cfc31bb79f71b89b17a2fb0110177f95b3c5` (6126 bytes).
+
+### 12.2 Read-Back Verification
+
+- After the publication commit, the report was retrieved from `main` using the GitHub MCP file read.
+- Returned path: `communication/reports/REPORT-20261220-001-channel-smoke-test.md`; blob SHA `c364cfc31bb79f71b89b17a2fb0110177f95b3c5`; size 6126 bytes.
+- Content verified: metadata, all sections, and the task references matched the published version.
+
+### 12.3 Addendum Commit
+
+- This addendum updates only this report to record the publication commit SHA and read-back evidence.
+- The SHA of the addendum commit cannot be embedded in the file it writes; it is recorded in the execution response to the Founder.
 
 ## 13. Decisions or Approvals Still Required
 
