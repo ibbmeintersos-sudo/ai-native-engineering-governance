@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | ENG-CHARTER-001 |
-| Version | 0.4 |
-| Status | Approved |
+| Version | 0.5 |
+| Status | Draft |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -14,6 +14,22 @@ This charter defines company-wide engineering governance, authority, operating r
 
 ## 2. Scope
 Applies to company engineering activity: opportunity intake, discovery, requirements, architecture, implementation, verification, review, integration, release, operations, security, and knowledge management. Project-specific requirements and architecture may add constraints but cannot override approved company policies.
+
+### 2.1 Operating Scale and Proportional Governance
+
+This governance framework is designed to support both individual engineering practitioners and larger engineering organizations.
+
+For an individual Founder operating independently:
+
+- Governance roles represent responsibilities and may be performed by AI agents or tools; they do not imply the existence of separate employees or departments.
+- The Founder remains the accountable human decision-maker and retains all reserved approval authority.
+- OpenCode and specialized agents may perform assigned responsibilities within their explicit permission boundaries.
+- Processes, documentation, reviews, and verification activities must be proportionate to the task's complexity, impact, and risk.
+- Small, isolated, low-risk changes should use lightweight planning, documentation, and verification appropriate to their scope.
+- Material changes involving security, sensitive data, architecture, shared interfaces, infrastructure, or production must retain the required assessment, authorization, review, and verification controls.
+- Additional roles, agents, procedures, and organizational controls should be introduced only when actual workload, risk, or organizational growth justifies them.
+
+The governance framework must remain practical for its current operating scale while preserving the ability to expand without weakening its core principles of accountability, security, traceability, and engineering quality.
 
 ## 3. Principles
 - Human accountability remains explicit; automation does not transfer accountability.
@@ -97,6 +113,4 @@ Exceptions require a written rationale, scope, risk, compensating controls, owne
 ## 11. Review and Approval
 Review this charter at least annually and after material changes to company structure, operating model, or risk profile.
 
-**Status: Approved by Founder on 2026-12-17.**
-
-This Version 0.4 revision was explicitly approved by the Founder on 2026-12-17 and supersedes the Version 0.3 charter.
+**Version 0.4 was explicitly approved by the Founder on 2026-12-17 and superseded Version 0.3. Version 0.5 is a draft revision and is not approved.**
