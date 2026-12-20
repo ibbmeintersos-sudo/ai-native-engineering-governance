@@ -1,9 +1,9 @@
 # AI-Native Engineering Company — Governance Documentation
 
 **Package status:** Founder-approved governance baseline  
-**Governance package revision:** Version 0.4  
-**Approved document versions:** Engineering Operating Charter Version 0.4; Workflow and Handoff Protocol Version 0.3; ten other governance documents Version 0.2  
-**Version 0.4 approval date:** 2026-12-17  
+**Governance package revision:** Version 0.5  
+**Approved document versions:** Engineering Operating Charter Version 0.5; Workflow and Handoff Protocol Version 0.3; ten other governance documents Version 0.2  
+**Latest governance approval:** ENG-CHARTER-001 Version 0.5, explicitly approved by the Founder on 2026-12-20  
 **Authoritative source:** `main` branch  
 **Owner:** Founder  
 **Language:** English
@@ -16,9 +16,13 @@ The Founder approved all twelve governance documents at Version 0.2 on 2026-12-1
 
 The Version 0.3 package corrections were approved on 2026-12-17 and recorded through Pull Requests #2 and #3. Pull Request #2 was merged with commit `e630c425ef61c39d9847d81581567e4861391707`; Pull Request #3 was merged with commit `93e957bae2c5b4e90cb7b61a07487695dc3cc8c6`.
 
-The Engineering Operating Charter was subsequently revised to Version 0.4. The Founder explicitly approved this revision on 2026-12-17. It was integrated through Pull Request #12 (merge commit `d8b568d7e7966671b114612493a311524f3eebe2`), and its approved status was recorded on `main` in commit `7a0d872f1ead622d6b8e757b446fb9aec9773f80`. The current approved charter is therefore Version 0.4; it supersedes Version 0.3.
+The Engineering Operating Charter was revised to Version 0.4 and explicitly approved by the Founder on 2026-12-17. It was integrated through Pull Request #12 (merge commit `d8b568d7e7966671b114612493a311524f3eebe2`), and its approved status was recorded on `main` in commit `7a0d872f1ead622d6b8e757b446fb9aec9773f80`.
 
-The Version 0.4 package revision adds a pre-execution impact assessment and execution-plan alignment gate to WFH-PRO-001 Version 0.3 and aligns this README with the approved document baseline. The Founder explicitly approved WFH-PRO-001 Version 0.3 on 2026-12-17. It supersedes Version 0.2.
+The Version 0.4 package revision added a pre-execution impact assessment and execution-plan alignment gate to WFH-PRO-001 Version 0.3. The Founder explicitly approved WFH-PRO-001 Version 0.3 on 2026-12-17. It supersedes Version 0.2.
+
+The Engineering Operating Charter was subsequently revised to Version 0.5 to establish operating-scale and proportional-governance guidance for both an individual Founder and larger engineering organizations. The Founder explicitly approved Version 0.5 on 2026-12-20. It was integrated through Pull Request #17 with merge commit `a91b247fccb6266ad3560f8e0c0ab26df3748938`. Version 0.5 supersedes Charter Version 0.4.
+
+This README revision aligns the package index and baseline summary with the approved Charter Version 0.5. It does not change or re-approve any other governance document.
 
 ## Document Index
 
@@ -41,7 +45,7 @@ The Version 0.4 package revision adds a pre-execution impact assessment and exec
 
 The current approved document versions are:
 
-- ENG-CHARTER-001 — Version 0.4, Approved by Founder on 2026-12-17.
+- ENG-CHARTER-001 — Version 0.5, Approved by Founder on 2026-12-20.
 - WFH-PRO-001 — Version 0.3, Approved by Founder on 2026-12-17.
 - AGENT-SPEC-001, PERM-POL-001, INT-STD-001, REQ-STD-001, ARC-STD-001, DEV-STD-001, TST-STD-001, REV-REL-001, KMS-STD-001, and OPS-STD-001 — Version 0.2, Approved by Founder on 2026-12-16.
 
@@ -50,18 +54,17 @@ The approved baseline establishes:
 - Separation of execution, QA, independent review, integration, and release approval.
 - Defined workflow states and evidence-based gates.
 - Traceable Founder decisions, exceptions, and approvals.
+- Proportionate governance that supports individual engineering practice and organizational growth without weakening mandatory controls.
 - Consistent document status and change-control rules.
 
-## Version 0.4 Package Changes
+## Version 0.5 Package Changes
 
-The approved package revision contains the following changes:
+- ENG-CHARTER-001 Version 0.5 adds Section 2.1, **Operating Scale and Proportional Governance**, clarifying that governance roles represent responsibilities rather than necessarily separate employees or departments.
+- The Charter requires governance depth to be proportionate to task complexity, impact, and risk, while retaining mandatory approval, permission, security, traceability, and verification controls.
+- README.md is aligned with the approved Charter Version 0.5 baseline.
+- No other governance document was changed or re-approved as part of this package revision.
 
-- WFH-PRO-001 Version 0.3 adds a risk-proportionate pre-execution impact assessment and requires OpenCode to compare the execution plan against the recorded assessment before work begins.
-- README.md records the approved ENG-CHARTER-001 Version 0.4 and WFH-PRO-001 Version 0.3 baselines.
-
-No other governance document was changed in this package revision. ENG-CHARTER-001 Version 0.4 remains unchanged.
-
-**Approval status:** Founder-approved on 2026-12-17.
+**Charter Version 0.5 approval status:** Explicitly approved by the Founder on 2026-12-20.
 
 ## Approval Evidence
 
@@ -70,6 +73,7 @@ No other governance document was changed in this package revision. ENG-CHARTER-0
 - **Version 0.3 documentation corrections:** Pull Request #2, merged with commit `e630c425ef61c39d9847d81581567e4861391707`; Founder approval and approval-metadata finalization recorded through Pull Request #3, merged with commit `93e957bae2c5b4e90cb7b61a07487695dc3cc8c6`.
 - **ENG-CHARTER-001 Version 0.4 approval:** Explicit Founder approval on 2026-12-17; integrated through Pull Request #12 with merge commit `d8b568d7e7966671b114612493a311524f3eebe2`. Approved status recorded on `main` in commit `7a0d872f1ead622d6b8e757b446fb9aec9773f80`.
 - **WFH-PRO-001 Version 0.3 approval:** Explicit Founder approval on 2026-12-17; integrated through Pull Request #13 with merge commit `d1287b0b099dc89254c60f08d9723d3609f8d22a`. Approved status recorded on `main` in commit `3ad9dc7c6c4f3bf294da0d3d64e1d40e7a96d8e2`.
+- **ENG-CHARTER-001 Version 0.5 approval:** Explicit Founder approval on 2026-12-20; integrated through Pull Request #17 with merge commit `a91b247fccb6266ad3560f8e0c0ab26df3748938`.
 
 A commit, pull request, review, or merge records repository activity; none independently substitutes for the explicit Founder approval required for governance changes.
 
@@ -85,9 +89,10 @@ A commit, pull request, review, or merge does not independently grant policy app
 
 ## Repository Branches
 
-- `main`: authoritative branch containing the current approved baseline: ENG-CHARTER-001 Version 0.4, WFH-PRO-001 Version 0.3, and ten other governance documents Version 0.2.
+- `main`: authoritative branch containing the current approved baseline: ENG-CHARTER-001 Version 0.5, WFH-PRO-001 Version 0.3, and ten other governance documents Version 0.2.
 - `governance-review-v0.2`: historical review branch associated with the Version 0.2 approval and integration.
 - `governance-corrections-v0.3`: historical branch containing the approved Version 0.3 documentation corrections.
 - `wfh-pro-001-v0.3-readme-baseline-20261217`: historical proposal branch merged through Pull Request #13; not authoritative.
+- `proposal/ENG-CHARTER-001-v0.5-individual-operating-scale`: historical proposal branch merged through Pull Request #17; not authoritative.
 
 The Founder may explicitly designate a different authoritative branch or repository. Until then, `main` remains authoritative.
