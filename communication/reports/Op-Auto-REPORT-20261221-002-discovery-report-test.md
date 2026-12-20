@@ -48,8 +48,8 @@ The branch first checks whether this report already exists. After this report ex
 
 ## Publication
 
-Publication commit SHA: PENDING_PUBLICATION_SHA
-Read-back confirmation: PENDING_READBACK
+Publication commit SHA: 68f1dfa45904
+Read-back confirmation: confirmed by reading the published report back from main in the same scheduled run
 
 ## Limitations
 
