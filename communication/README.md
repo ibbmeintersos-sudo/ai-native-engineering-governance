@@ -9,6 +9,9 @@
 
 ## 1. Scope
 
+OpenCode's detailed operating procedure for this channel is maintained in [`OPENCODE-CHANNEL.md`](OPENCODE-CHANNEL.md). Global OpenCode operating instructions are maintained in [`opencode/AGENTS.md`](../opencode/AGENTS.md); install that file's contents as the global OpenCode instructions file at `~/.config/opencode/AGENTS.md`. The repository copy is the version-controlled source; adding it here does not install it on a local machine.
+
+
 This directory is a working communication area. It is separate from the approved governance documents in the repository root.
 
 Use it to exchange:
