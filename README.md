@@ -89,10 +89,9 @@ A commit, pull request, review, or merge does not independently grant policy app
 
 ## Repository Branches
 
-- `main`: authoritative branch containing the current approved baseline: ENG-CHARTER-001 Version 0.5, WFH-PRO-001 Version 0.3, and ten other governance documents Version 0.2.
-- `governance-review-v0.2`: historical review branch associated with the Version 0.2 approval and integration.
-- `governance-corrections-v0.3`: historical branch containing the approved Version 0.3 documentation corrections.
-- `wfh-pro-001-v0.3-readme-baseline-20261217`: historical proposal branch merged through Pull Request #13; not authoritative.
-- `proposal/ENG-CHARTER-001-v0.5-individual-operating-scale`: historical proposal branch merged through Pull Request #17; not authoritative.
+- `main` is the only remaining remote branch and the authoritative branch containing the current approved governance baseline.
+- All 17 historical Pull Requests (#1–#17) remain available as closed records. Their discussions, review history, approval evidence, and merge records remain accessible through GitHub.
+- The remote proposal and review branches associated with these Pull Requests were deleted during repository cleanup on 2026-12-20. Their deletion did not delete the Pull Requests or alter the commits already integrated into `main`.
+- Historical Pull Requests that were not merged remain archival records only; they are not active work and their deleted head branches are not expected to exist.
 
 The Founder may explicitly designate a different authoritative branch or repository. Until then, `main` remains authoritative.
