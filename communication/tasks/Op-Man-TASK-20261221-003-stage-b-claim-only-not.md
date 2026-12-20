@@ -47,14 +47,14 @@ This authorization is limited to this repository, branch, test fixture, report, 
 
 ## 3. Exact Permitted Artifacts
 
-The only task/fixture paths permitted to be created or changed are:
+The only task/fixture paths permitted to be read or changed during the test are:
 
 - This instruction: `communication/tasks/Op-Man-TASK-20261221-003-stage-b-claim-only-not.md` (read-only during execution).
-- Fixture, initial path: `communication/tasks/Op-Auto-TASK-20261221-004-claim-protocol-fixture-not.md`.
+- Fixture, initial path (already created as the immediately following setup commit): `communication/tasks/Op-Auto-TASK-20261221-004-claim-protocol-fixture-not.md`.
 - Fixture, claimed path: `communication/tasks/Op-Auto-TASK-20261221-004-claim-protocol-fixture-in-progress.md`.
 - Single report: `communication/reports/Op-Man-REPORT-20261221-003-stage-b-claim-only.md`.
 
-The fixture must be inert and clearly state that it is a protocol test record, not an instruction to perform any business or engineering objective. Its contents must prohibit dispatch and execution.
+The fixture already exists at publication time. OpenCode must verify its contents and blob SHA; it must not create a duplicate. The fixture is inert and clearly states that it is a protocol test record, not an instruction to perform any business or engineering objective. Its contents prohibit dispatch and execution.
 
 No other repository path may be created, modified, renamed, or deleted. Do not overwrite an existing path. If any exact path already exists, stop and report the conflict.
 
@@ -70,9 +70,9 @@ No other repository path may be created, modified, renamed, or deleted. Do not o
 
 ### 4.2 Stale-SHA / Branch-Movement Test
 
-1. Record the current `main` SHA as `S0`.
-2. Create the inert fixture at its exact `-not.md` path. This authorized commit moves `main` from `S0` to a new head `S1`.
-3. Prepare a candidate claim commit whose parent is exactly `S0`, changing only the fixture to its claimed form and adding the required claim metadata.
+1. Verify from Git history that the fixture-creation commit is `267f09e6bfd278bc6832439ed120c647118adfae` and its direct parent is `953dbbdbc940667a017f54fb8b3283df3bef8234`. Treat the parent as `S0` and the fixture-creation commit as `S1`; verify both values rather than relying only on this instruction.
+2. Confirm `main` currently points to `S1` and the fixture exists at its `-not.md` path with the expected blob/content.
+3. Prepare a candidate claim commit whose parent is exactly `S0`, adding the fixture in its claimed form with the required claim metadata. This candidate represents the attempted claim prepared before the fixture-creation commit moved `main` from `S0` to `S1`.
 4. Attempt the conditional `main` ref update with `expected_sha = S0`.
 5. The update must be rejected because `main` has moved to `S1`. Verify that `main` remains at `S1`, the fixture remains `-not.md`, and no claim metadata was applied.
 6. Do not retry that stale candidate. Re-read the current branch and prepare the competing-claim test from the new verified head.
