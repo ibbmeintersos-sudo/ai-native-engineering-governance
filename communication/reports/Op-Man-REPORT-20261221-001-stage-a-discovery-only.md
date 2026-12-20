@@ -216,4 +216,9 @@ Full Stage A pass is not claimed because criteria 5, 6, and 9 are partially veri
 
 ## 12. Publication Addendum
 
-Pending. Appended immediately after publication to record the resulting GitHub commit SHA and read-back confirmation.
+- Publication commit: `ded35ccb749079745ff071a72b4ed8f1b2cd59b3` on `main`, containing only this report file, with message `comm(channel): publish Op-Man-REPORT-20261221-001 stage-a-discovery-only`.
+- Published report blob SHA before this addendum: `ca378f880cb8fe5d4ac784e610fa5279ec0dc352`.
+- Read-back: after the publication commit, this report was retrieved from `main` through the GitHub file read. It was confirmed to contain the Automation ID `aut_295b8b695001lsOFlWn6zT6Yqw`, the `active` state, the exact action code block, and no escaped Markdown artifacts. The pending-addendum marker was present as expected.
+- No timer-driven run had completed at addendum time (runCount 1; nextDueAt 2026-12-21T02:15:34.734+03:00).
+- This addendum updates only this report to record the publication commit SHA and read-back confirmation. The SHA of the addendum commit cannot be embedded in the file it writes; it is recorded in the execution response to the Founder.
+
