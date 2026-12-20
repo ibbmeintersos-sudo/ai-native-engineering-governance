@@ -31,6 +31,8 @@ For an individual Founder operating independently:
 
 The governance framework must remain practical for its current operating scale while preserving the ability to expand without weakening its core principles of accountability, security, traceability, and engineering quality.
 
+Proportionality adjusts the depth and form of governance activities; it does not waive mandatory approval, permission, security, traceability, or verification controls. Any omitted or combined default lifecycle activities must remain justified and documented in accordance with Section 6 and applicable approved standards.
+
 ## 3. Principles
 - Human accountability remains explicit; automation does not transfer accountability.
 - Optimize for long-term maintainability and controlled evolution.
