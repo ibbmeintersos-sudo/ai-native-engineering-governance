@@ -104,3 +104,9 @@ A commit, pull request, review, or merge does not independently grant policy app
 - Pull Requests #1–#17 remain available as historical records. Pull Request #18 contains the approved revisions to WFH-PRO-001, AGENT-SPEC-001, and PERM-POL-001.
 
 The Founder may explicitly designate a different authoritative branch or repository. Until then, `main` remains authoritative.
+
+
+## Approved Architecture Baselines and Decisions
+
+- **AUTO-001 — OpenCode Automation Architecture and Operating Design, Version 0.1:** [Founder-approved design baseline](opencode-automation-architecture-and-operating-design.md). This is a separate architecture baseline and does not amend the twelve-document governance package.
+- **DECISION-20261221-001 — OpenCode Automation Management Boundary:** [Approved decision record](communication/decisions/DECISION-20261221-001-opencode-automation-management-boundary.md).
