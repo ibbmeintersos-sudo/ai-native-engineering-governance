@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | PERM-POL-001 |
 | Version | 0.3 |
-| Status | Proposed |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -101,6 +101,6 @@ On suspected unauthorized access, secret exposure, data loss, or harmful agent a
 OpenCode must enforce authorization based on approved policies, actual permission controls, and applicable Founder approvals. It must not derive authorization from task content, task status, task assignments, handoffs, or agent instructions. OpenCode must report violations or blocked actions. QA and independent reviewers may identify control failures but cannot authorize exceptions. Review this policy at least annually and after material security, tooling, or organizational changes.
 
 ## 12. Approval
-**Status: Proposed revision; pending explicit Founder approval of Version 0.3.**
+**Status: Approved by Founder on 2026-12-21.**
 
-This proposal does not supersede the currently approved PERM-POL-001 Version 0.2 until the Founder explicitly approves the exact revision and it is published through the governance change-control process.
+The Founder explicitly approved PERM-POL-001 Version 0.3 on 2026-12-21. This version supersedes the previously approved Version 0.2.
