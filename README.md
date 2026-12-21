@@ -110,3 +110,5 @@ The Founder may explicitly designate a different authoritative branch or reposit
 
 - **AUTO-001 — OpenCode Automation Architecture and Operating Design, Version 0.1:** [Founder-approved design baseline](opencode-automation-architecture-and-operating-design.md). This is a separate architecture baseline and does not amend the twelve-document governance package.
 - **DECISION-20261221-001 — OpenCode Automation Management Boundary:** [Approved decision record](communication/decisions/DECISION-20261221-001-opencode-automation-management-boundary.md).
+
+- **DECISION-20261221-002 — Universal Governance Enforcement and Explicit Founder Exceptions:** [Approved decision record](communication/decisions/DECISION-20261221-002-universal-governance-enforcement-and-founder-exceptions.md).
