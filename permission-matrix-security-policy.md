@@ -13,7 +13,7 @@
 This policy defines authorization, least-privilege access, security controls, and approval boundaries for the Founder, OpenCode, specialized agents, and supporting services. It applies across local workspaces, repositories, CI/CD, test, staging, and production environments.
 
 ## 2. Authority and Authorization Model
-The authority order in ENG-CHARTER-001 governs all activity. A role description, tool capability, previous approval, agent instruction, task record, task assignment, handoff, or agent instruction is not by itself authorization for a specific action. Task records, assignments, handoffs, and agent instructions describe requested work and intended scope; they do not grant, transfer, modify, or expand authorization.
+The authority order in ENG-CHARTER-001 governs all activity. A role description, tool capability, previous approval, agent instruction, task record, task assignment, or handoff is not by itself authorization for a specific action. Task records, assignments, handoffs, and agent instructions describe requested work and intended scope; they do not grant, transfer, modify, or expand authorization.
 
 Every authorization must be evaluated across all of these dimensions:
 - **Actor:** named person, agent, service identity, or automation.
