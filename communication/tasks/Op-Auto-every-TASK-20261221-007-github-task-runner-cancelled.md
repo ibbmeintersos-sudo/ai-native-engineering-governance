@@ -1,7 +1,7 @@
 ---
 id: TASK-20261221-007
 type: task
-status: not
+status: cancelled
 created: 2026-12-21
 from: ChatGPT
 to: OpenCode
