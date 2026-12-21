@@ -270,3 +270,181 @@ Performed only after the Section 14.1 read-back verification passed.
 - Governing document blob SHAs re-verified unchanged: AUTO-001 `9670c253e3061887c888706608e93b18a34b5758`, DECISION-20261221-001 `b77fc26bb327e9d0fdcf6dd31f21b5fa4cebbd0c`, PERM-POL-001 `85d1d8494ad69e1d2c3486d6f23566f1e7d151ab`, WFH-PRO-001 `c230a25a2a8d2d85432d69e2faedbbca9af1af45`, AGENT-SPEC-001 `dcfad079489f243b04328381f09ae29582a717d0`, ENG-CHARTER-001 `d7e6287d54f6189523272a821e6eeda1b077d211`.
 - Final Automation recheck: `tools.automation.list` at 2026-12-21T18:26:08.125Z returned `automations: []`. No Automation exists or was enabled.
 - Outcome confirmed: **BLOCKED — not implemented**. The bootstrap task is closed as `blocked`; the requested Automation is not operational.
+
+## 15. Exception-Authorized Follow-Up Execution (2026-12-21)
+
+> **Current outcome: BLOCKED — the single native Automation was created and configured, then kept paused (disabled). It is not enabled and is not operational.** Sections 1–14 above are retained unchanged as the historical record of the earlier blocked attempt. This section and the post-verification Section 16 below supersede that attempt for the current state.
+
+### 15.1 Current task, baseline, and authorization
+
+| Field | Value |
+|---|---|
+| Task ID | TASK-20261221-007 |
+| Task path at follow-up baseline | `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-not.md` |
+| Task blob SHA at baseline | `5416c1bea25e88627132aae1dfe7c401733f6286` (8,363 bytes) |
+| Required report path | `communication/reports/REPORT-20261221-007-github-task-discovery-automation.md` |
+| Report blob SHA at baseline | `a73532d9f200673bb3e64f2826f8ef850bdf7382` (32,846 bytes) |
+| Repository / branch | `ibbmeintersos-sudo/ai-native-engineering-governance` / `main` |
+| Follow-up baseline `main` SHA | `fb71cce977f0a014337763b169a32360f59ff0bc` |
+| Task-scoped Founder exception | `EXCEPTION-20261221-001` (blob `86aa1a3b9c785c43476b114dafe69b1ce9cf9b22`), approved `2026-12-21T22:15:38+03:00`, expires `2026-12-23T22:15:38+03:00` |
+| Authorized actor | OpenCode in the Founder-designated local non-production environment under this task only |
+
+The follow-up used only the narrow authorization recorded in `EXCEPTION-20261221-001`: create and configure one native Automation for TASK-20261221-007, and keep it disabled if any non-waived safety or acceptance prerequisite is unmet. The exception explicitly does not waive the safe-test prerequisite, concurrency/duplicate-execution requirements, report publication/verification, unrelated-task exclusion, or other acceptance criteria, and it does not convert the RG-01 FAIL into a pass.
+
+### 15.2 OpenCode version and documentation/source inspected
+
+| Check | Result | Method |
+|---|---|---|
+| Installed and running OpenCode version | `v2.6.6` | `opencode-cli.exe --version`; CLI under `C:\Users\Jehan\AppData\Roaming\rune-opencode.stable\cli\2.6.6-x64-f91d737a6ff1\` |
+| Native Automation tool catalog | `automation.create`, `update`, `list`, `pause`, `resume`, `delete` exposed and used through the native tool interface | `tools.automation.list/create/pause`; native tool schemas |
+| Official configuration schema | Top-level `automations` boolean; defaults to true | `https://opencode.ai/config.json`; prior REPORT-20261220-002 |
+| Upstream source at tag `v2.6.6` (`anomalyco/opencode`) | `packages/core/src/automation.ts`, `automation/code.ts`, `automation/shell.ts`, `automation/author.ts`, `tool/plugin/automation.ts`, `packages/server/src/handlers/automation.ts`, `packages/schema/src/automation.ts`, `packages/protocol/src/groups/automation.ts` | Read-only source inspection |
+| `every` interval validation | Prompt actions require at least 1 minute; code actions at least 15 seconds. The native trigger `{ "type": "every", "every": "1 minute" }` is supported. | `packages/core/src/automation.ts` L156–159, L1356–1365; tool schema |
+| Native persistence and interface | Automation definitions are stored in OpenCode's local SQLite `automation` table and exposed through `/api/experimental/automation`; no Automation configuration is stored in a repository file. | `automation.ts`; `packages/protocol/src/groups/automation.ts` L36–100 |
+| Prompt action target | A prompt action with `to: { subagent: "general" }` starts a child of the creating Session for each run; the child inherits the creator's location and effective permissions and does not report to or wake the parent session. | `packages/schema/src/automation.ts` L77–103, L165–175; `automation.ts` L556–601, L759–790 |
+
+Evidence qualification: binary-to-upstream attestation remains version-level only. The remaining sections use `[S]` for source/schema evidence, `[R]` for read-back/observed runtime evidence, and `[U]` for unverified runtime behavior.
+
+### 15.3 Single Automation — configuration, state, and management actions
+
+| Field | Value |
+|---|---|
+| Native Automation ID | `aut_29a14ac3b001M7D2dfzeDlhG8d` |
+| Name | `TASK-20261221-007 GitHub task discovery` |
+| Current status / enabled state | **`paused` — disabled for scheduling; NOT enabled** `[R]` |
+| Exact trigger | `{"type":"every","every":"1 minute"}` `[R]` |
+| Time zone | `Asia/Aden` (UTC+03:00), the creating environment's configured local zone `[R]` |
+| Schedule metadata | `nextDueAt` recorded as `2026-12-21T22:30:35.798+03:00` (2026-12-21T19:30:35.798Z, epoch ms `1797881435798`); retained on the paused record; scheduler selects only `status = active` rows `[R][S]` |
+| Action type | `prompt` `[R]` |
+| Prompt target | `{"subagent":"general"}` `[R]` |
+| Prompt size / digest | 4,035 UTF-8 bytes; SHA-256 `8dacccac03b4381b864536cb98ea27feacf461ced69a9ba65f48451269692581` `[R]` |
+| Creating Session | `ses_d65f56e18ffdVFpNLVwpN7SiK6` |
+| Project / directory | Project `602c319baf158be707119cb480fb0fee4d9e2d79`; directory `F:\AI\ai-native-engineering-governance` |
+| `expires` / `timeout` / `state` | Not set (null) |
+| Run history at final read-backs | `runCount: 0`; `lastRunAt`, `lastOutcome`, and `lastOutput` absent `[R]` |
+| Configuration location | Local OpenCode SQLite `automation` table exposed at `/api/experimental/automation`; no repository file stores the configuration. No change was made to `C:\Users\Jehan\.config\opencode\opencode.jsonc`. |
+
+Management action evidence (times UTC):
+
+1. **2026-12-21T19:29:35.748Z** — read-only `tools.automation.list()` before any action returned `automations: []` (zero pre-existing or unrelated Automations). No unrelated Automation was inspected for modification or changed.
+2. **Create (only create call)** — `tools.automation.create` returned ID `aut_29a14ac3b001M7D2dfzeDlhG8d`, name, trigger, time zone, prompt action targeting subagent `general`, `status: "active"`, `runCount: 0`, and `nextDueAt: "2026-12-21T22:30:35.798+03:00"`. Native creation always stores an initially active record; no repository configuration was written. `[R]`
+3. **Pause (immediate disable)** — `tools.automation.pause({id:"aut_29a14ac3b001M7D2dfzeDlhG8d"})` returned `status: "paused"` and no errors. The post-pause list at **19:29:35.827Z** showed exactly one Automation with `status: "paused"` and `runCount: 0` — paused before the first due time (19:30:35.798Z). `[R]`
+4. **Read-back while paused before due time** — `tools.automation.list()` at **19:30:28.870Z** returned one Automation, `status: "paused"`, `runCount: 0`, no `lastRunAt`.
+5. **Read-back after the first due time passed** — direct local GET `/api/experimental/automation?sessionID=ses_d65f56e18ffdVFpNLVwpN7SiK6` at **19:30:55.626Z** (after the 19:30:35.798Z due time) returned one record with `status: "paused"`, `nextDueAt: 1797881435798`, `runCount: 0`, and absent `lastRunAt`/`lastOutcome`; prompt digest matched the table above. `[R]`
+6. **Additional read-back after a full missed minute** — `tools.automation.list()` at **19:31:48.356Z** and local GET at **19:31:49.979Z** again returned exactly one record, `status: "paused"`, `runCount: 0`, and no `lastRunAt`/`lastOutcome`. This confirms the paused record did not fire at its scheduled time and no worker ran. `[R]`
+
+This is the only Automation created or managed under the exception. It was never resumed, updated, run manually, or deleted. No other Automation existed at baseline; no other is present now.
+
+### 15.4 Configured prompt (behavior definition)
+
+The exact prompt stored in the paused Automation (4,035 bytes; SHA-256 `8dacccac03b4381b864536cb98ea27feacf461ced69a9ba65f48451269692581`) is reproduced below without any credentials or secrets:
+
+```text
+You are the GitHub task-discovery worker for ibbmeintersos-sudo/ai-native-engineering-governance on branch main. This prompt is self-contained. Work only against this repository and this branch.
+
+Hard safety rules:
+- Never reveal, print, log, or store credentials, tokens, or secrets in prompts, outputs, reports, or task files. Use only the authenticated GitHub tools or CLI already available in this environment (for example github_full MCP tools or authenticated gh/git); never read credential files.
+- Never call the automation tool namespace and never create, update, pause, resume, delete, or manually run any OpenCode Automation. Never modify OpenCode configuration, permissions, credentials, or governance policies/documents.
+- Do not modify existing task or report contents except for the required task-file renames below.
+- If repository state is ambiguous or an operation fails, make no further changes and report accurately.
+
+Workflow (one sweep per trigger):
+1. Read communication/tasks/ on main.
+2. Eligible pending tasks are files whose basename matches ^Op-Auto-every-TASK-([0-9]{8}-[0-9]+)-(.+)-not\.md$ and whose content is a task file. Exclude the bootstrap task ID TASK-20261221-007 (filename prefix Op-Auto-every-TASK-20261221-007- and frontmatter id TASK-20261221-007). Ignore files that do not match the pattern or are already named -InProgress.md, -done.md, -failed.md, or -blocked.md.
+3. Process one eligible task at a time. Before executing it, atomically claim it by renaming communication/tasks/<basename>-not.md to the same basename ending -InProgress.md with byte-identical content. Use a single GitHub commit created from the exact current main head and a fast-forward-only ref update: create the rename commit on top of the current main SHA, then update refs/heads/main only if it is still that SHA (for example gh api Git Data API with force: false, or a normal fast-forward git push that is rejected on a race). Never use force push. If the update is rejected or the filename changed, another worker won or main moved: re-read main, do not execute that claim, and repeat discovery.
+4. Only after the claim is confirmed on main, read the full claimed task file and execute its instructions within its stated scope, applicable governance, and the capabilities and permissions actually available. Do not broaden scope. If a claimed task asks you to manage an Automation, change permissions or credentials, modify governance, or do anything else outside this workflow or available authorization, stop and treat that task as blocked. If the task is blocked, unsafe, unclear, conflicting with governance, or cannot be completed, stop that task and treat it as blocked or failed rather than done.
+5. Publish exactly one English execution report for that task under communication/reports/ on main with a unique filename containing the task ID, for example communication/reports/REPORT-<TASK-ID>-automation-execution.md (append a unique suffix if that path already exists). The report must state task ID, baseline commit SHA, what was done, evidence, files changed, verification, limitations, and outcome.
+6. Read the published report back from main through the GitHub API and verify its path, blob/content, and readability. Only after successful verification rename the claimed task from -InProgress.md to -done.md in communication/tasks/ preserving content. If execution fails, is blocked, or report publication or verification fails, do not mark it done: rename it to -failed.md or -blocked.md as appropriate and ensure the report records the reason if possible.
+7. After finishing one task, re-read main and continue with remaining eligible pending tasks, each independently. A failure on one task must never mark another task done. When no eligible pending tasks remain, make no further changes and finish.
+
+All non-excluded pending files matching the convention are eligible real work, not test data. Never invent or alter a test task, and never allow overlapping or duplicate execution of the same task.
+```
+
+This prompt encodes the intended task-discovery, atomic-claim, report-first, verification, independent-processing, and failure/blocked behavior, but it has **not been executed** because the Automation is paused `[U]`.
+
+### 15.5 Repository matching scan and state-transition design
+
+Read-only scan of `communication/tasks/` on `main` at baseline `fb71cce977f0a014337763b169a32360f59ff0bc` using the configured regex (`^Op-Auto-every-TASK-([0-9]{8}-[0-9]+)-(.+)-not\.md$`) gave:
+
+| Category | Count | Files |
+|---|---:|---|
+| Entries in `communication/tasks/` | 9 | `.gitkeep` plus 8 Markdown task files |
+| Files matching the pending-task regex | 2 | `Op-Auto-every-TASK-20261221-007-github-task-runner-not.md`; `Op-Auto-every-TASK-20261221-008-governance-execution-path-consistency-not.md` |
+| Excluded bootstrap task | 1 | `Op-Auto-every-TASK-20261221-007-github-task-runner-not.md` (excluded by ID/prefix/frontmatter) |
+| **Eligible pending tasks** | **1** | **`Op-Auto-every-TASK-20261221-008-governance-execution-path-consistency-not.md`** (blob `2b9ab07055fb1e0ef7a864577d70b8b612af4085`, 5,554 bytes, `id: TASK-20261221-008`, `status: not`) |
+| Non-matching files | 7 | `.gitkeep` and `TASK-20261220-001` through `TASK-20261221-006` manual tasks (including `TASK-20261220-001-channel-smoke-test.md`, which is not of the pending Automation naming convention and was not executed) |
+
+Intended state transitions encoded in the prompt (none exercised by an Automation run):
+
+- Pending `Op-Auto-every-TASK-[ID]-[Name]-not.md` → claimed `...-InProgress.md` via a single rename commit on `main` with byte-identical content; claim must be confirmed before task execution.
+- Claim commit is created from the exact current `main` head and advanced with a fast-forward-only ref update (GitHub Git Data API `force: false` or normal non-force `git push`); on rejection/race the worker must re-read `main`, not execute the stale claim, and repeat discovery.
+- Report is published to `communication/reports/` using a unique filename containing the task ID and read back from `main` via GitHub.
+- Only after report read-back verification: `...-InProgress.md` → `...-done.md`. Execution failure/blocker or report publication/verification failure: preserve `-failed.md` or `-blocked.md`, never `-done.md`; each eligible task is processed independently.
+- Bootstrap `TASK-20261221-007` is excluded from discovery. No other task file content is to be modified except required renames.
+
+### 15.6 Concurrency and duplicate-execution analysis
+
+- **Native scheduler properties `[S]`:** v2.6.6 uses a SQLite leader lease for Automation scheduling (`automation.ts` L145–163), a per-automation `FiberMap` with `onlyIfMissing` for due runs (L949–971), `manual`/`inflight` guards for manual/run overlap (L320–335, L1433–1445), and `RUN_CONCURRENCY = 4` across distinct automations. These reduce same-process duplicate scheduling for a single Automation.
+- **Prompt-action concurrency `[S]`:** a prompt action to a subagent enqueues/admits a synthetic delivery (`automation.ts` L724–790) and does not wait for the child session's work to finish; each `every` trigger can therefore start another worker while an earlier worker is still running. The prompt's atomic claim protocol is therefore essential rather than relying on scheduler serialization alone.
+- **Designed claim control `[D]`:** the prompt requires a single Git commit that performs the rename, based on the exact current `main` SHA, followed by a fast-forward-only ref update (`force: false` or non-force push). Concurrent workers claiming from the same parent cannot both advance `refs/heads/main`: one succeeds and the other's update is rejected, after which it must re-read and must not execute an unclaimed task. The prompt forbids force push and duplicate execution.
+- **No runtime evidence `[U]`:** the Automation never ran; no concurrent-claim or duplicate-delivery test was performed. The prompt-based claim design depends on the worker following the protocol and was not machine-enforced or reproduced. AUTO-001 §9.6 states that unverified locking, timing, or file-renaming techniques cannot be treated as sufficient proof of atomicity, and RG-02 (reproducible concurrent-claim and duplicate-delivery tests) has not passed.
+- **Conclusion:** duplicate-execution protection is **not established**. Because the Automation is paused, zero workers were run and no concurrent execution occurred.
+
+### 15.7 Verification matrix against the task's requirements
+
+| # | Requirement | Follow-up result | Evidence |
+|---|---|---|---|
+| 1 | Automation exists and is enabled | **PARTIAL — NOT SATISFIED:** exists as exactly one native Automation, but is **paused/disabled**, not enabled | `aut_29a14ac3b001M7D2dfzeDlhG8d`, status `paused` in list/API read-backs at 19:29:35Z, 19:30:28Z, 19:30:55Z, 19:31:48Z, 19:31:49Z |
+| 2 | Native `every` trigger with one-minute interval | **PASS (configuration only):** stored trigger is `{"type":"every","every":"1 minute"}`; runtime firing deliberately not exercised because paused | Native create response and repeated read-backs; source minimum 1 minute |
+| 3 | Reads correct repository and tasks directory | **CONFIGURED, RUNTIME UNVERIFIED:** prompt names `ibbmeintersos-sudo/ai-native-engineering-governance`, `main`, `communication/tasks/`; no worker ran | Prompt text Section 15.4; no run (`runCount: 0`) |
+| 4 | Matches only pending pattern and excludes bootstrap task ID | **CONFIGURED + STATIC SCAN PASS; RUNTIME UNVERIFIED:** regex/exclusion in prompt; baseline scan found 1 eligible pending (`TASK-20261221-008`) and excluded `TASK-20261221-007`; no worker ran | Section 15.5 scan output; prompt digest |
+| 5 | Successfully claims a safe test task by renaming to `InProgress` before execution | **NOT PERFORMED:** no safe test task exists; inventing/altering one is prohibited; no claim occurred | Sections 15.5, 15.8; baseline scan |
+| 6 | Prevents duplicate execution under overlapping triggers, or documents limitation | **DESIGNED ONLY / NOT DEMONSTRATED:** Git fast-forward CAS claim protocol is specified in prompt; native scheduler properties are source-only; no concurrent-claim test, RG-02 not passed; no workers run while paused | Section 15.6; `runCount: 0` after due time |
+| 7 | Publishes execution report and verifies it on GitHub | **NOT PERFORMED BY AUTOMATION:** prompt specifies report path/verification; no Automation run occurred. The manual bootstrap report (this file) is published and verified as recorded in Section 16. | `runCount: 0`; Section 16 |
+| 8 | Changes task suffix to `done` only after report publication verified | **NOT PERFORMED BY AUTOMATION:** prompt encodes gate; no Automation execution or automated transition occurred | `runCount: 0`; bootstrap task closed blocked manually after report verification (Section 16) |
+| 9 | Failure and blocked paths do not result in `done` | **CONFIGURED ONLY / NOT EXERCISED:** prompt requires `-failed.md`/`-blocked.md` and never `done` on failure/blocker; bootstrap task is itself preserved in a non-done `blocked` state | Prompt Section 15.4; Section 16 final state |
+| 10 | No governance policy or governance document modified | **CONFIRMED:** all governing blob SHAs unchanged from baseline | Section 15.9 and Section 16 verification |
+
+### 15.8 Why the Automation remains disabled (precise implementation blockers)
+
+The Automation is configured but was intentionally not enabled; exception §5.4 requires keeping it disabled while any non-waived safety or acceptance prerequisite is unmet.
+
+1. **Enabling it would execute an unrelated pending task.** `TASK-20261221-008` is pending on `main` in `communication/tasks/` and matches the required pending pattern. It is a real, unrelated governance task, not test data or a safe test fixture. `EXCEPTION-20261221-001` §4 explicitly excludes "Executing unrelated pending tasks", and the task verification instruction forbids executing unrelated pending tasks as test data. An active one-minute Automation would, at its next due time, spawn a `general` worker whose configured workflow discovers and claims `TASK-20261221-008`. Therefore enabling the Automation in the current repository state would violate the exception scope. No task was altered or executed to avoid this; the conflict must be resolved by the Founder through proper authorization or task disposition before activation.
+2. **No safe end-to-end test task exists.** Apart from the excluded bootstrap task, the only matching pending file is unrelated `TASK-20261221-008`. The task states: "Use a safe, clearly identified test task for end-to-end verification. Do not execute unrelated pending tasks as test data. If no safe test task exists, do not invent or alter an existing task; report the missing test prerequisite and verify only what can be safely verified." The exception does not waive this prerequisite. No test task was invented or modified, and no claim/report/done/failure lifecycle test was run.
+3. **Duplicate-execution protection is not reproducibly verified.** The configured prompt specifies an atomic rename-commit plus fast-forward-only ref update, and the native scheduler has source-level single-flight properties, but neither was exercised under concurrent triggers. RG-02 remains unmet and AUTO-001 §9.6 prohibits treating unverified claim/rename logic as sufficient proof. Running concurrent workers to test this is prohibited while no safe test task exists and while active execution would pick up TASK-20261221-008.
+4. **RG-01 remains FAIL.** REPORT-20261221-004 and REPORT-20261221-005 establish that Automation management is not technically isolated to the Founder (shared local credential readable by same-OS-identity agent shells, no per-operation permission assertion, issue #69171 unresolved). EXCEPTION-20261221-001 accepts that residual risk only for the narrow management actions authorized for this task and validity period; it does not make RG-01 pass or establish execution readiness (AUTO-001 §13, §15; DECISION-20261221-001 §1, §4).
+5. **Conclusion:** the Completion Criteria requiring the Automation to be configured, enabled, and verified are not satisfied. Only the partial action (configured and paused) and this precise blocker record exist. The requested Automation is **not operational**.
+
+### 15.9 Files, configuration changed, limitations, and remaining Founder steps
+
+Changed:
+
+- **Local OpenCode Automation record (new, paused):** `aut_29a14ac3b001M7D2dfzeDlhG8d`, stored in OpenCode's local SQLite `automation` table, created from Session `ses_d65f56e18ffdVFpNLVwpN7SiK6` for directory `F:\AI\ai-native-engineering-governance`; status `paused`; action/target/trigger as in Section 15.3. This is local configuration, not a repository file.
+- **Repository report (append-only):** `communication/reports/REPORT-20261221-007-github-task-discovery-automation.md` — existing contents retained unchanged; this Section 15 and the post-verification Section 16 were appended. Publication and read-back are recorded in Section 16.
+- **Repository bootstrap task rename (after report verification):** `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-not.md` → `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-blocked.md`; file content and blob `5416c1bea25e88627132aae1dfe7c401733f6286` unchanged. Rename evidence is in Section 16.
+- **Temporary local inspection artifact (outside repository):** prompt text was saved under `C:\Users\Jehan\AppData\Local\Temp\opencode\` only to compute its SHA-256; it contains no secrets.
+
+Not changed:
+
+- No governance policy, standard, architecture document, decision record, exception record, or other governance document was modified. Baseline blob SHAs re-verified unchanged: AUTO-001 `9670c253e3061887c888706608e93b18a34b5758`; DECISION-20261221-001 `b77fc26bb327e9d0fdcf6dd31f21b5fa4cebbd0c`; DECISION-20261221-002 `4c2f0e82674c27db02ea8539df1e495a418d0ecd`; EXCEPTION-20261221-001 `86aa1a3b9c785c43476b114dafe69b1ce9cf9b22`; PERM-POL-001 `85d1d8494ad69e1d2c3486d6f23566f1e7d151ab`; WFH-PRO-001 `c230a25a2a8d2d85432d69e2faedbbca9af1af45`; AGENT-SPEC-001 `dcfad079489f243b04328381f09ae29582a717d0`; ENG-CHARTER-001 `d7e6287d54f6189523272a821e6eeda1b077d211`; REPORT-20261221-004 `74cded9442a8d0d5d9fa3b065e0b49ce12c46d44`; REPORT-20261221-005 `51f27d8b1f231f3ea13adcc9f3620ef8a501e7c8`.
+- No existing task or report content was edited; `TASK-20261221-008` and all other task files are unchanged. `communication/tasks/TASK-20261220-001-channel-smoke-test.md` was not altered or executed.
+- No OpenCode configuration file, permission rule, agent definition, MCP server configuration, credential, OS identity, environment variable, security setting, repository protection, or branch protection was changed. No credential, token, or secret value appears in the Automation prompt, task file, report, or logs.
+- No other Automation was inspected for modification, created, updated, paused, resumed, run, or deleted. No external cron job, GitHub Actions workflow, daemon, or other scheduler was created. Only the existing repository credentials/authenticated `gh` CLI were used for the report/task writes and read-backs.
+
+Limitations and unresolved risks:
+
+- The Automation is **not enabled and not operational**; no scheduled trigger has fired, no worker has run, no execution report has been produced by the Automation, and no task has been claimed or marked `done` by it.
+- The intended claim/report/done and failure/blocked paths remain runtime-unverified; duplicate-execution prevention is a prompt-level design, not a demonstrated control.
+- RG-01 remains FAIL and no technical Founder-only management boundary exists; the exception is temporary and expires `2026-12-23T22:15:38+03:00`, at which point its authority ceases and the task-specific Automation must remain disabled or be removed unless the Founder separately authorizes continuation.
+- Passing the follow-up baseline scan confirms only that the pattern matcher/static repository state are as reported; it is not an end-to-end Automation test.
+
+Remaining manual Founder steps (none performed without authorization):
+
+1. Resolve the discovery conflict created by pending unrelated `TASK-20261221-008` (for example, Founder-directed disposition/scope or separate authorization for that task) before any activation that would discover it; do not expect this task-execution actor to execute an unrelated pending task under this exception.
+2. Provide or explicitly authorize a safe, clearly identified test task matching the Automation convention, then run and evidence the required claim → execute → report → verify → `done` path and concurrent-claim/duplicate-delivery tests (RG-02 and acceptance verification items 5–9).
+3. Remediate RG-01 through the governed design track (see REPORT-20261221-005 and the pending design-revision task) or record an explicit, properly scoped Founder risk acceptance for activation; this task's narrow exception is not a remediation or permanent permission change.
+4. Only after all non-waived prerequisites are satisfied, have the authorized actor enable/resume the single Automation and verify it; otherwise keep it paused and decide whether to delete it. At exception expiry `2026-12-23T22:15:38+03:00`, all exception authority ceases and the Automation must be disabled or removed.
+
+### 15.10 Follow-up publication and final-state evidence
+
+The follow-up report was appended and published to `main`; its read-back verification, the subsequent `-not.md` → `-blocked.md` bootstrap task rename, and the final-state verification are recorded in the post-verification Section 16 below, which is appended only after those checks succeed.
