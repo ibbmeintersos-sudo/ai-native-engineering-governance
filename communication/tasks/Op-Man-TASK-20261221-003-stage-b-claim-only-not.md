@@ -71,17 +71,17 @@ No other repository path may be created, modified, renamed, or deleted. Do not o
 ### 4.2 Stale-SHA / Branch-Movement Test
 
 1. Verify from Git history that the fixture-creation commit is `267f09e6bfd278bc6832439ed120c647118adfae` and its direct parent is `953dbbdbc940667a017f54fb8b3283df3bef8234`. Treat the parent as `S0` and the fixture-creation commit as `S1`; verify both values rather than relying only on this instruction.
-2. Confirm `main` currently points to `S1` and the fixture exists at its `-not.md` path with the expected blob/content.
+2. Fetch the current `main` head as `H`. Verify that `H` descends from `S1`, and that the fixture still exists at its `-not.md` path with the expected content. Do not assume `main` still points to `S1`.
 3. Prepare a candidate claim commit whose parent is exactly `S0`, adding the fixture in its claimed form with the required claim metadata. This candidate represents the attempted claim prepared before the fixture-creation commit moved `main` from `S0` to `S1`.
 4. Attempt the conditional `main` ref update with `expected_sha = S0`.
-5. The update must be rejected because `main` has moved to `S1`. Verify that `main` remains at `S1`, the fixture remains `-not.md`, and no claim metadata was applied.
+5. The update must be rejected because the current `main` head is no longer `S0`. Verify that `main` remains at `H`, the fixture remains `-not.md`, and no claim metadata was applied.
 6. Do not retry that stale candidate. Re-read the current branch and prepare the competing-claim test from the new verified head.
 
 ### 4.3 Competing-Claims Test
 
-1. Fetch and record the exact current `main` SHA as `S1` (or the latest verified head if an unrelated concurrent commit has occurred; if so, document and reassess before proceeding).
-2. Prepare two distinct candidate claim commits, both direct children of the same `S1`, each attempting the same single transition of the exact fixture from `not` to `in-progress`. Each candidate must contain a distinct claim/run identifier and claimant metadata.
-3. Submit the two conditional ref updates as competing requests, each with `expected_sha = S1`. Use the GitHub compare-and-swap / force-with-lease semantics described by AUTO-001. Never rewrite history or discard commits.
+1. Fetch and record the exact current `main` SHA as `H`. If it changed since the stale-SHA test, document the change and reassess before proceeding.
+2. Prepare two distinct candidate claim commits, both direct children of the same `H`, each attempting the same single transition of the exact fixture from `not` to `in-progress`. Each candidate must contain a distinct claim/run identifier and claimant metadata.
+3. Submit the two conditional ref updates as competing requests, each with `expected_sha = H`. Use the GitHub compare-and-swap / force-with-lease semantics described by AUTO-001. Never rewrite history or discard commits.
 4. Exactly one update must succeed. The other must be rejected because the expected branch head no longer matches.
 5. Read `main` and the fixture back from GitHub. Verify that the branch points to the winning direct-child commit, the fixture exists only at the `-in-progress.md` path, and its content contains exactly the winning claim metadata.
 6. Confirm the losing candidate did not change `main`, create a second state file, overwrite the winner, or dispatch/execute anything.
