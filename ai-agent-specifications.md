@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | AGENT-SPEC-001 |
 | Version | 0.3 |
-| Status | Proposed |
+| Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
 | Language | English |
@@ -83,6 +83,6 @@ Every assignment and handoff must include task ID, objective, source artifacts a
 Evaluate agents on correctness, evidence quality, traceability, security, completeness, calibration, rework, and permission compliance. Track false claims and missed risks. Output volume and speed alone are not quality measures.
 
 ## 11. Approval
-**Status: Proposed revision; pending explicit Founder approval of Version 0.3.**
+**Status: Approved by Founder on 2026-12-21.**
 
-This proposal does not supersede the currently approved AGENT-SPEC-001 Version 0.2 until the Founder explicitly approves the exact revision and it is published through the governance change-control process.
+The Founder explicitly approved AGENT-SPEC-001 Version 0.3 on 2026-12-21. This version supersedes the previously approved Version 0.2.
