@@ -448,3 +448,47 @@ Remaining manual Founder steps (none performed without authorization):
 ### 15.10 Follow-up publication and final-state evidence
 
 The follow-up report was appended and published to `main`; its read-back verification, the subsequent `-not.md` → `-blocked.md` bootstrap task rename, and the final-state verification are recorded in the post-verification Section 16 below, which is appended only after those checks succeed.
+
+## 16. Post-Verification Evidence and Final Task State (2026-12-21)
+
+> **Final recorded state: BLOCKED — the single native Automation remains paused (disabled) and is not operational. The report was published and verified before the bootstrap task was renamed to `-blocked.md`.** This section records post-verification evidence only; Sections 1–15 above remain unchanged.
+
+### 16.1 Publication and read-back of the follow-up report (pre-rename gate)
+
+The Section 15 amendment was committed as `5d17877abf508b57b160dbc745b6fa3821b2bee1` (`docs: append TASK-20261221-007 exception-authorized automation follow-up`) and pushed fast-forward to `main`. That commit changed only the report file. Before the task rename, the following independent read-backs were performed against `main` at that commit:
+
+| Check | Observed evidence |
+|---|---|
+| GitHub Contents API metadata | Blob SHA `60e13ed19730287596658dfd9ceccaac0b7c6d29`, size 60,484 bytes, on `main` |
+| Authenticated raw-content download | 60,484 bytes returned; SHA-256 `dbd53b72b00bdeaccf148d32db6b72bbba96ce56c7b5198333b606c26165bb38` |
+| Byte-for-byte comparison with local commit blob | Exact match; locally computed Git blob SHA also `60e13ed19730287596658dfd9ceccaac0b7c6d29` |
+| GitHub MCP file read (`github_full.get_file`) | Path readable on the commit ref, header reported size 60,484 bytes and SHA `60e13ed19730287596658dfd9ceccaac0b7c6d29`; content included Section 15 and began with the report frontmatter |
+| Stored-prompt consistency inside published report | The Section 15.4 prompt block extracted from the committed blob is 4,035 bytes (no CRLF bytes) with SHA-256 `8dacccac03b4381b864536cb98ea27feacf461ced69a9ba65f48451269692581`, matching the paused Automation's prompt digest |
+
+The report publish-and-verify prerequisite was therefore satisfied before the bootstrap task rename was attempted.
+
+### 16.2 Final task-state transition (`-not.md` → `-blocked.md`)
+
+Only after Section 16.1 passed, the bootstrap task file was renamed with `git mv` and committed as `f169c338d75177e3ba7b7d0f9a6cc886e79b83ab` (`task: mark TASK-20261221-007 blocked after verified follow-up report`), then pushed fast-forward (`5d17877..f169c33`) to `main`.
+
+| Check | Observed evidence |
+|---|---|
+| Remote `main` after rename | `f169c338d75177e3ba7b7d0f9a6cc886e79b83ab`, identical to local `HEAD` at the post-rename verification; working tree clean before appending this section |
+| Full change set since follow-up baseline `fb71cce977f0a014337763b169a32360f59ff0bc` | Exactly two paths: `M` required report; `R100` bootstrap task `Op-Auto-every-TASK-20261221-007-github-task-runner-not.md` → `Op-Auto-every-TASK-20261221-007-github-task-runner-blocked.md` |
+| Task content preservation | Baseline task blob at `fb71cce` and post-rename blob at `f169c33` are both `5416c1bea25e88627132aae1dfe7c401733f6286`, 8,363 bytes; local blobs are byte-identical |
+| Old task path removed | Authenticated GitHub Contents API request for `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-not.md` on `main` returned HTTP 404 / absent |
+| New task path published | Authenticated Contents API on `main` returned new path `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-blocked.md` with blob `5416c1bea25e88627132aae1dfe7c401733f6286` and size 8,363 bytes; authenticated raw download was byte-identical to the baseline task blob |
+
+The `-blocked.md` suffix is the accurate final task state. The non-waived completion prerequisites are still unmet: the Automation is paused, not enabled; no safe end-to-end test task exists or was invented; pending unrelated `TASK-20261221-008` would be discovered if the Automation were enabled; duplicate-execution protection (RG-02) was not tested; and RG-01 remains FAIL. Marking the task `-done.md` would therefore be false.
+
+### 16.3 Final invariant and Automation-state checks
+
+- **Single Automation still paused:** the most recent `tools.automation.list()` read at `2026-12-21T19:36:21.861Z` (server `now: 2026-12-21T19:36:21.853Z`) returned exactly one Automation: ID `aut_29a14ac3b001M7D2dfzeDlhG8d`, name `TASK-20261221-007 GitHub task discovery`, trigger `{"type":"every","every":"1 minute"}`, zone `Asia/Aden`, `status: "paused"`, `runCount: 0`, `lastRunAt`/`lastOutcome`/`lastOutput` absent/null, action type `prompt`, target `{"subagent":"general"}`. Its first due time `2026-12-21T19:30:35.798Z` (`2026-12-21T22:30:35.798+03:00`) had already passed, confirming no scheduled run occurred while paused. The Automation was never resumed, updated, run manually, or deleted, and no other Automation exists.
+- **Governance documents unchanged (baseline `fb71cce` vs `f169c33`):** AUTO-001 `9670c253e3061887c888706608e93b18a34b5758`; DECISION-20261221-001 `b77fc26bb327e9d0fdcf6dd31f21b5fa4cebbd0c`; DECISION-20261221-002 `4c2f0e82674c27db02ea8539df1e495a418d0ecd`; EXCEPTION-20261221-001 `86aa1a3b9c785c43476b114dafe69b1ce9cf9b22`; PERM-POL-001 `85d1d8494ad69e1d2c3486d6f23566f1e7d151ab`; WFH-PRO-001 `c230a25a2a8d2d85432d69e2faedbbca9af1af45`; AGENT-SPEC-001 `dcfad079489f243b04328381f09ae29582a717d0`; ENG-CHARTER-001 `d7e6287d54f6189523272a821e6eeda1b077d211`; REPORT-20261221-004 `74cded9442a8d0d5d9fa3b065e0b49ce12c46d44`; REPORT-20261221-005 `51f27d8b1f231f3ea13adcc9f3620ef8a501e7c8`. Every blob SHA is identical at baseline and `HEAD`.
+- **Unrelated tasks and other files untouched:** `TASK-20261221-008`, `communication/tasks/TASK-20261220-001-channel-smoke-test.md`, all other reports other than `REPORT-20261221-007`, and all remaining tracked files have no diff from baseline. No unrelated task was executed, edited, or used as test data.
+- **No prohibited configuration or scope changes:** no OpenCode configuration file, permission rule, agent definition, MCP configuration, credential, OS identity, environment variable, repository/branch protection, governance policy, or external scheduler was changed. No Automation was enabled or executed. No secret or credential value appears in the Automation prompt, report, task files, or logs.
+- **Addendum publication:** this Section 16 is itself appended only after the checks in Sections 16.1–16.3 passed, committed separately, pushed fast-forward to `main`, and read back through the GitHub API. That final addendum read-back does not change the blockers, status, or evidence recorded above.
+
+### 16.4 Final disposition
+
+`TASK-20261221-007` ends in the accurate `blocked` state. Exactly one configured but disabled (`paused`) native Automation exists; it is **not enabled and not operational**, and no trigger has fired. RG-01 and RG-02 are not passed, the safe-test and report-from-Automation requirements remain unverified at runtime, and the pending unrelated `TASK-20261221-008` must be resolved by the Founder before any activation that could discover it. The task-scoped exception expires at `2026-12-23T22:15:38+03:00`; unless the Founder separately authorizes continuation or remediation, the Automation must remain paused and be removed before authority lapses. All remaining Founder prerequisites and steps are listed in Sections 15.8 and 15.9.
