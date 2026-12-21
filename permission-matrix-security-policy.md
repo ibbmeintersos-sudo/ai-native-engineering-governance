@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PERM-POL-001 |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | Approved |
 | Owner | Founder |
 | Classification | Internal |
@@ -13,7 +13,7 @@
 This policy defines authorization, least-privilege access, security controls, and approval boundaries for the Founder, OpenCode, specialized agents, and supporting services. It applies across local workspaces, repositories, CI/CD, test, staging, and production environments.
 
 ## 2. Authority and Authorization Model
-The authority order in ENG-CHARTER-001 governs all activity. A role description, tool capability, previous approval, or agent instruction is not by itself authorization for a specific action.
+The authority order in ENG-CHARTER-001 governs all activity. A role description, tool capability, previous approval, agent instruction, task record, task assignment, or handoff is not by itself authorization for a specific action. Task records, assignments, handoffs, and agent instructions describe requested work and intended scope; they do not grant, transfer, modify, or expand authorization.
 
 Every authorization must be evaluated across all of these dimensions:
 - **Actor:** named person, agent, service identity, or automation.
@@ -23,6 +23,8 @@ Every authorization must be evaluated across all of these dimensions:
 - **Scope:** task, permitted files, allowed commands, and explicit exclusions.
 - **Validity:** start, expiry, and revocation conditions.
 - **Evidence:** approving person, approval record, and execution/audit record.
+
+OpenCode must independently verify effective authorization for the actual actor, action, resource, environment, scope, and validity before execution, based on approved policies, actual permission controls, and applicable Founder approvals—not on task content, task status, assignments, or handoffs.
 
 If any dimension is unclear, deny the action and escalate. Authorization must be explicit, narrow, and granted before execution.
 
@@ -71,9 +73,9 @@ The Founder may authorize a narrowly scoped exception for a role. The exception 
 Approval must state the action, resource, environment, scope, conditions, and expiry. Silence, urgency, prior approval for a different task, or a tool's ability to perform an action does not constitute approval.
 
 ## 6. Delegation and Execution Controls
-OpenCode may delegate only work within its own authorized scope. Each agent assignment must include task ID, objective, allowed inputs, output, files/resources, environment, permission ceiling, prohibited actions, acceptance criteria, and escalation conditions.
+OpenCode may delegate only work within its own authorized scope. Each agent assignment must describe task ID, objective, allowed inputs, output, task scope and exclusions, relevant files/resources and environment, prohibited actions, acceptance criteria, and escalation conditions. These assignment details describe the work; they do not create, grant, transfer, or increase permissions.
 
-Delegation cannot increase permissions. Sub-delegation requires explicit authorization and must preserve the same or narrower constraints. Agents must stop when scope, authority, or safety is uncertain.
+Before assigning or executing work, OpenCode must independently verify that the actual permission controls and applicable Founder approvals authorize the specific agent and each intended action against the relevant resource, environment, scope, and validity. Delegation cannot increase permissions. Sub-delegation requires explicit authorization and must preserve the same or narrower constraints. Agents must stop when scope, authority, or safety is uncertain.
 
 For L3/L4 operations, use command allowlists or narrow task-specific approval where feasible. Review commands that delete, overwrite, change permissions, alter Git history, access external systems, install software, or affect shared resources before execution.
 
@@ -96,7 +98,9 @@ An exception must state business need, exact scope, risk, compensating controls,
 On suspected unauthorized access, secret exposure, data loss, or harmful agent action: stop the affected activity, preserve evidence, contain safely, notify the Founder, and follow OPS-STD-001.
 
 ## 11. Compliance and Review
-OpenCode must enforce task-level boundaries and report violations or blocked actions. QA and independent reviewers may identify control failures but cannot authorize exceptions. Review this policy at least annually and after material security, tooling, or organizational changes.
+OpenCode must enforce authorization based on approved policies, actual permission controls, and applicable Founder approvals. It must not derive authorization from task content, task status, task assignments, handoffs, or agent instructions. OpenCode must report violations or blocked actions. QA and independent reviewers may identify control failures but cannot authorize exceptions. Review this policy at least annually and after material security, tooling, or organizational changes.
 
 ## 12. Approval
-**Status: Approved by Founder on 2026-12-16.** The permission levels, role matrix, and approval gates are approved and binding as of the recorded approval date.
+**Status: Approved by Founder on 2026-12-21.**
+
+The Founder explicitly approved PERM-POL-001 Version 0.3 on 2026-12-21. This version supersedes the previously approved Version 0.2.
