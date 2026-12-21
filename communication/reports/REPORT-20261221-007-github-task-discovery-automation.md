@@ -232,6 +232,41 @@ Local inspection artifacts outside the repository: a temporary read-only clone a
 
 ## 14. Publication Addendum
 
-This section is appended after publication and verification. It records the report publication, read-back evidence, the bootstrap task rename, and the final governance-state check.
+This section is appended after publication and verification. No other part of the report was changed.
 
-(Pending post-verification update.)
+### 14.1 Report publication
+
+| Field | Value |
+|---|---|
+| Publication commit | `d866d8c64bb20710e3645bcceeee8d840cd74f3e` on `main` |
+| Commit message | `report: add TASK-20261221-007 GitHub task discovery automation blocker report` |
+| Parent / baseline | `e40f10ea71c926c5b2e4c2c7574ab163311cd987` |
+| File | `communication/reports/REPORT-20261221-007-github-task-discovery-automation.md` |
+| Blob SHA | `52696845bd720abac33327ca84fcbb735f8ebfc4` |
+| Size | 30010 bytes |
+| SHA-256 of content | `0BB7A231709CFCCD2876CEC8F35C9A5F672007D6A1DFC710EF1B4BB3BF52D02D` |
+
+Read-back verification performed after the commit: the GitHub Contents API returned the file from `main`; the base64-decoded bytes matched the authored file exactly (same size and SHA-256; remote blob SHA matched). Result: **PASS**.
+
+### 14.2 Bootstrap task state transition
+
+Performed only after the Section 14.1 read-back verification passed.
+
+| Field | Value |
+|---|---|
+| Transition | `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-not.md` → `communication/tasks/Op-Auto-every-TASK-20261221-007-github-task-runner-blocked.md` |
+| Commit | `9a31f53e978e661db4642b9ccfa92887af63ee31` on `main` |
+| Commit message | `task: mark TASK-20261221-007 blocked after verified report` |
+| Parent | `d866d8c64bb20710e3645bcceeee8d840cd74f3e` |
+| Content / blob SHA | `99a6a4ec2347c5e98b100a44b605eb1376d8191b` (unchanged; 7617 bytes) |
+| Git change status | `renamed`, 0 additions, 0 deletions |
+| Old path after commit | Absent; GitHub Contents API returned HTTP 404 |
+| New path after commit | Readable from `main`; Contents API reports the same blob `99a6a4ec2347c5e98b100a44b605eb1376d8191b` |
+
+### 14.3 Final state and scope verification
+
+- `main` after the task rename: `9a31f53e978e661db4642b9ccfa92887af63ee31`. This addendum is published in a subsequent commit on `main`; that addendum commit SHA is returned in the execution response.
+- Baseline-to-rename comparison (`e40f10ea71c926c5b2e4c2c7574ab163311cd987` → `9a31f53e978e661db4642b9ccfa92887af63ee31`): 2 commits, exactly 2 changed files — this report added (`+237/-0`) and the bootstrap task renamed (`+0/-0`). No governance document, existing task, existing report, or configuration file was changed.
+- Governing document blob SHAs re-verified unchanged: AUTO-001 `9670c253e3061887c888706608e93b18a34b5758`, DECISION-20261221-001 `b77fc26bb327e9d0fdcf6dd31f21b5fa4cebbd0c`, PERM-POL-001 `85d1d8494ad69e1d2c3486d6f23566f1e7d151ab`, WFH-PRO-001 `c230a25a2a8d2d85432d69e2faedbbca9af1af45`, AGENT-SPEC-001 `dcfad079489f243b04328381f09ae29582a717d0`, ENG-CHARTER-001 `d7e6287d54f6189523272a821e6eeda1b077d211`.
+- Final Automation recheck: `tools.automation.list` at 2026-12-21T18:26:08.125Z returned `automations: []`. No Automation exists or was enabled.
+- Outcome confirmed: **BLOCKED — not implemented**. The bootstrap task is closed as `blocked`; the requested Automation is not operational.
